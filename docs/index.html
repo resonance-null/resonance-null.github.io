@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171B2A">
+  <title>Resonance Null | AI Agent Engineering</title>
+  <meta name="description" content="Resonance Null builds open-source workflows for long-running AI agents. Try our handoff demo, run the tests and read our research on agent memory and evidence.">
+  <link rel="canonical" href="https://resonance-null.github.io/">
+  <link rel="alternate" hreflang="en" href="https://resonance-null.github.io/">
+  <link rel="alternate" hreflang="uk" href="https://resonance-null.github.io/uk/">
+  <link rel="alternate" hreflang="x-default" href="https://resonance-null.github.io/">
+  <link rel="icon" type="image/png" sizes="144x144" href="/assets/emblem.png">
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Resonance Null">
+  <meta property="og:title" content="Resonance Null | AI Agent Engineering">
+  <meta property="og:description" content="Open-source code and research on evidence checks, agent handoffs and human review.">
+  <meta property="og:url" content="https://resonance-null.github.io/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:image" content="https://resonance-null.github.io/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Resonance Null Ø and its split fingerprint mark on ivory paper">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://resonance-null.github.io/#organization",
+          "name": "Resonance Null",
+          "alternateName": "Resonance Null Ø",
+          "url": "https://resonance-null.github.io/",
+          "logo": "https://resonance-null.github.io/assets/emblem.png",
+          "sameAs": [
+            "https://github.com/resonance-null",
+            "https://www.instagram.com/resonance.null/",
+            "https://www.threads.com/@resonance.null"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://resonance-null.github.io/#website",
+          "url": "https://resonance-null.github.io/",
+          "name": "Resonance Null",
+          "alternateName": "Resonance Null Ø",
+          "inLanguage": ["en", "uk"],
+          "publisher": {"@id": "https://resonance-null.github.io/#organization"}
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="home" href="/" aria-label="Resonance Null home">Ø</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="https://github.com/resonance-null">GitHub</a>
+        <a class="language" href="/uk/" hreflang="uk" lang="uk">Українська</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <h1>Resonance<br> Null <span>Ø</span></h1>
+          <p class="lead">Engineering for long-running AI agents</p>
+          <p class="intro-copy">We build workflows that record what changed, what was verified, and who owns the next decision. Our code and research make those handoffs possible to inspect and reproduce.</p>
+          <a class="demo-link" href="/evidence-gated-workflows/#failure-traces" data-signature-moment="open-evidence">Try the interactive demo <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="imprint">
+          <img src="/assets/imprint.webp"
+               srcset="/assets/imprint-small.webp 400w, /assets/imprint.webp 800w"
+               sizes="(max-width: 720px) min(320px, 85vw), 410px"
+               width="800" height="800" fetchpriority="high" alt="">
+        </div>
+      </div>
+    </div>
+
+    <section class="work wrap" id="work" aria-labelledby="work-title" tabindex="-1">
+      <h2 id="work-title">Projects and research</h2>
+
+      <article class="entry">
+        <h3>Evidence-gated Workflows</h3>
+        <div>
+          <p>Seven runnable Python examples cover evidence checks, retries and handoffs to a reviewer. In the demo you can select the missing-evidence case to see why the draft stops.</p>
+          <div class="links">
+            <a href="https://github.com/resonance-null/evidence-gated-workflows">Run the examples</a>
+            <a href="/evidence-gated-workflows/architecture.html">Read the architecture</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <h3>AI Ontology</h3>
+        <div>
+          <p>A research book and executable audit profile for agent memory, evidence and revision. Follow the records that connect a decision to its sources and consequences.</p>
+          <div class="links">
+            <a href="https://github.com/resonance-null/ai-ontology/blob/main/BOOK_EN.md">Read the book</a>
+            <a href="https://github.com/resonance-null/ai-ontology">Inspect the audit code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <h3>Resonance Null Editions</h3>
+        <div>
+          <p>Twenty original texts from <em>SOMA</em> to <em>LUDYNA</em>, with English translations and Ukrainian originals.</p>
+          <div class="links"><a href="https://github.com/resonance-null/editions">Browse the editions</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="upstream wrap" aria-labelledby="upstream-title">
+      <h2 id="upstream-title">Merged contributions</h2>
+      <ul class="contributions">
+        <li><a href="https://github.com/NVIDIA/warp/pull/2245"><strong>NVIDIA Warp</strong><span>Wider intermediates for float16 atan2 gradients</span></a></li>
+        <li><a href="https://github.com/onnx/ir-py/pull/533"><strong>ONNX IR</strong><span>Independent Dropout evaluations during graph optimization</span></a></li>
+        <li><a href="https://github.com/jax-ml/ml_dtypes/pull/429"><strong>JAX ml_dtypes</strong><span>Complex NaN ordering in sort and searchsorted</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Resonance Null Ø</span>
+      <nav aria-label="Official profiles">
+        <a href="https://github.com/resonance-null" rel="me">GitHub</a>
+        <a href="https://www.instagram.com/resonance.null/" rel="me">Instagram</a>
+        <a href="https://www.threads.com/@resonance.null" rel="me">Threads</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
