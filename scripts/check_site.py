@@ -11,6 +11,13 @@ EDITIONS = {"en": "/", "uk": "/uk/"}
 ALTERNATES = {**{lang: ORIGIN + route for lang, route in EDITIONS.items()},
               "x-default": ORIGIN + "/"}
 SHARE_IMAGE = ORIGIN + "/assets/share.jpg"
+X_HANDLE = "@Resonance_Null"
+OFFICIAL_PROFILES = {
+    "https://github.com/resonance-null",
+    "https://x.com/Resonance_Null",
+    "https://www.instagram.com/resonance.null/",
+    "https://www.threads.com/@resonance.null",
+}
 
 
 class Document(HTMLParser):
@@ -52,6 +59,10 @@ def main():
                 and "noindex" not in (meta.get("robots") or "").lower(),
                 f"{path}: missing public search metadata")
         titles.add(meta["og:title"])
+        require(meta.get("twitter:site") == X_HANDLE, f"{path}: wrong X account on share card")
+        profile_links = [link["href"] for link in page["a"] if link.get("rel") == "me"]
+        require(len(profile_links) == len(OFFICIAL_PROFILES) and set(profile_links) == OFFICIAL_PROFILES,
+                f"{path}: official profile links differ")
 
         other_lang = "uk" if lang == "en" else "en"
         require(any(link.get("href") == EDITIONS[other_lang] and link.get("lang") == other_lang
@@ -68,6 +79,9 @@ def main():
             require(any(item["@type"] == "WebSite" and item["url"] == ORIGIN + "/"
                         and item["name"] == "Resonance Null" for item in schema["@graph"]),
                     f"{path}: missing site identity")
+            require(any(item["@type"] == "Organization"
+                        and set(item.get("sameAs", [])) == set(profile_links)
+                        for item in schema["@graph"]), f"{path}: organization links differ from visible profiles")
 
     require(len(titles) == len(EDITIONS), "The two editions need distinct share titles")
     require((SITE / "assets/share.jpg").is_file(), "Missing share card")
