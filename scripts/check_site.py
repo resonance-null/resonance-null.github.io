@@ -109,6 +109,14 @@ def main():
 
     require(len(titles) == len(EDITIONS), "The two editions need distinct share titles")
     require((SITE / "assets/share.jpg").is_file(), "Missing share card")
+    missing = Document(SITE / "404.html").tags
+    require(len(missing.get("h1", [])) == 1
+            and {"name": "robots", "content": "noindex"} in missing["meta"],
+            "The 404 page needs a main heading and noindex")
+    require({"/", "/uk/", "/#work", "/#contact"} <= {link["href"] for link in missing["a"]},
+            "The 404 page needs working routes back to both editions, work and contact")
+    require(all((SITE / image["src"].lstrip("/")).is_file() for image in missing["img"]),
+            "The 404 page uses a missing image")
     sitemap = ElementTree.parse(SITE / "sitemap.xml")
     urls = [node.text for node in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
     require(len(urls) == len(set(urls)) and all(url and url.startswith(ORIGIN + "/") for url in urls),
@@ -119,10 +127,11 @@ def main():
             and all(url.startswith(ORIGIN + "/") and not any(ch.isspace() for ch in url) for url in text_urls),
             "The text sitemap must contain unique HTTPS URLs on this host, one per line")
     require(set(urls) <= set(text_urls), "The text sitemap must include the root XML sitemap URLs")
+    require(ORIGIN + "/404.html" not in text_urls, "The 404 page must stay out of the sitemaps")
     robots = set((SITE / "robots.txt").read_text(encoding="utf-8").splitlines())
     require({f"Sitemap: {ORIGIN}/sitemap.xml", f"Sitemap: {ORIGIN}/sitemap.txt"} <= robots,
             "The host robots.txt must advertise both root sitemap formats")
-    print(f"Verified both homepages, the share card, {len(urls)} XML and {len(text_urls)} text sitemap URLs")
+    print(f"Verified both homepages, the 404 page, share card, {len(urls)} XML and {len(text_urls)} text sitemap URLs")
 
 
 if __name__ == "__main__":
