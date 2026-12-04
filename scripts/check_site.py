@@ -88,9 +88,10 @@ def main():
         contact_links = [urlsplit(link["href"]) for link in page["a"]
                          if link["href"].startswith("mailto:")]
         expected_subject = "Repository review" if lang == "en" else "Перевірка репозиторію"
-        require(any(link.path == "resonancenull@proton.me"
-                    and parse_qs(link.query) == {"subject": [expected_subject]}
-                    for link in contact_links), f"{path}: missing localized review email link")
+        for subject in (expected_subject, "Reuse permission"):
+            require(any(link.path == "resonancenull@proton.me"
+                        and parse_qs(link.query) == {"subject": [subject]}
+                        for link in contact_links), f"{path}: missing email link for {subject!r}")
 
         for tag, attribute in (("img", "src"), ("link", "href")):
             for element in page.get(tag, []):
