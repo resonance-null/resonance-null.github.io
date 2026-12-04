@@ -12,6 +12,8 @@ ALTERNATES = {**{lang: ORIGIN + route for lang, route in EDITIONS.items()},
               "x-default": ORIGIN + "/"}
 SHARE_IMAGE = ORIGIN + "/assets/share.jpg"
 X_HANDLE = "@Resonance_Null"
+CONTRIBUTIONS = "https://github.com/resonance-null-backend/open-source-contributions"
+LEZO_CHRONOLOGY = CONTRIBUTIONS + "/blob/main/benchmark-lezo/CHRONOLOGY.md"
 OFFICIAL_PROFILES = {
     "https://github.com/resonance-null",
     "https://x.com/Resonance_Null",
@@ -67,6 +69,9 @@ def main():
         other_lang = "uk" if lang == "en" else "en"
         require(any(link.get("href") == EDITIONS[other_lang] and link.get("lang") == other_lang
                     for link in page["a"]), f"{path}: missing visible language switch")
+        contributions_edition = CONTRIBUTIONS if lang == "en" else CONTRIBUTIONS + "/blob/main/README.uk.md"
+        require({contributions_edition, LEZO_CHRONOLOGY} <= {link.get("href") for link in page["a"]},
+                f"{path}: missing contribution record or chronology link")
 
         for tag, attribute in (("img", "src"), ("link", "href")):
             for element in page.get(tag, []):
@@ -90,9 +95,15 @@ def main():
     require(len(urls) == len(set(urls)) and all(url and url.startswith(ORIGIN + "/") for url in urls),
             "The sitemap must contain unique HTTPS URLs on this host")
     require(set(ALTERNATES.values()) <= set(urls), "The sitemap must contain both homepage URLs")
-    require(f"Sitemap: {ORIGIN}/sitemap.xml" in (SITE / "robots.txt").read_text().splitlines(),
-            "The host robots.txt must advertise the sitemap")
-    print(f"Verified both homepages, the share card and {len(urls)} sitemap URLs")
+    text_urls = (SITE / "sitemap.txt").read_text(encoding="utf-8").splitlines()
+    require(len(text_urls) == len(set(text_urls))
+            and all(url.startswith(ORIGIN + "/") and not any(ch.isspace() for ch in url) for url in text_urls),
+            "The text sitemap must contain unique HTTPS URLs on this host, one per line")
+    require(set(urls) <= set(text_urls), "The text sitemap must include the root XML sitemap URLs")
+    robots = set((SITE / "robots.txt").read_text(encoding="utf-8").splitlines())
+    require({f"Sitemap: {ORIGIN}/sitemap.xml", f"Sitemap: {ORIGIN}/sitemap.txt"} <= robots,
+            "The host robots.txt must advertise both root sitemap formats")
+    print(f"Verified both homepages, the share card, {len(urls)} XML and {len(text_urls)} text sitemap URLs")
 
 
 if __name__ == "__main__":
