@@ -13,6 +13,7 @@ AUDIT_CASES = {"en": "/audits/curiousbenchmarks/", "uk": "/uk/audits/curiousbenc
 ALTERNATES = {**{lang: ORIGIN + route for lang, route in EDITIONS.items()},
               "x-default": ORIGIN + "/"}
 SHARE_IMAGE = ORIGIN + "/assets/share.jpg"
+CONTACT_SOURCE_SCRIPT = "/assets/contact-source.js"
 X_HANDLE = "@Resonance_Null"
 AUDITS = "https://github.com/resonance-null-backend/audits"
 CONTRIBUTIONS = "https://github.com/resonance-null-backend/open-source-contributions"
@@ -41,6 +42,7 @@ def require(condition, why):
 
 
 def main():
+    require((SITE / CONTACT_SOURCE_SCRIPT.lstrip("/")).is_file(), "Missing contact source script")
     titles = set()
     for lang, route in EDITIONS.items():
         path = SITE / route.lstrip("/") / "index.html"
@@ -79,6 +81,8 @@ def main():
                 f"{path}: missing the audit catalog or report in {lang}")
         require(AUDIT_CASES[lang] in {link.get("href") for link in page["a"]},
                 f"{path}: missing the localized CuriousBenchmarks case")
+        require(any(link.get("href") == AUDIT_CASES[lang] and "data-carry-contact-source" in link
+                    for link in page["a"]), f"{path}: the case link must carry the channel when known")
 
         contributions_edition = CONTRIBUTIONS if lang == "en" else CONTRIBUTIONS + "/blob/main/README.uk.md"
         require({contributions_edition, LEZO_CHRONOLOGY} <= {link.get("href") for link in page["a"]},
@@ -91,6 +95,9 @@ def main():
         contact_links = [urlsplit(link["href"]) for link in page["a"]
                          if link["href"].startswith("mailto:")]
         expected_subject = "Repository review" if lang == "en" else "Перевірка репозиторію"
+        require(any(tag.get("src") == CONTACT_SOURCE_SCRIPT and "defer" in tag for tag in page["script"])
+                and len([link for link in page["a"] if "data-contact-source" in link]) == 1,
+                f"{path}: missing the optional source on the repository review email")
         for subject in (expected_subject, "Reuse permission"):
             require(any(link.path == "resonancenull@proton.me"
                         and parse_qs(link.query) == {"subject": [subject]}
@@ -128,6 +135,10 @@ def main():
                     "x-default": ORIGIN + AUDIT_CASES["en"]}, f"{path}: invalid language alternates")
         require(any(link["href"].endswith(f"/curiousbenchmarks-merged-{lang}.pdf") for link in case["a"]),
                 f"{path}: missing the updated language PDF")
+        require(any(link["href"] == EDITIONS[lang] + "#contact" and "data-carry-contact-source" in link
+                    for link in case["a"])
+                and any(tag.get("src") == CONTACT_SOURCE_SCRIPT and "defer" in tag for tag in case["script"]),
+                f"{path}: missing the direct localized contact route")
         for card in ("workflows", "ontology", "curiousbenchmarks"):
             require((SITE / f"assets/share-{card}-{lang}.jpg").is_file(),
                     f"Missing {card} social card for {lang}")
