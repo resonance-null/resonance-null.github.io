@@ -204,7 +204,7 @@ h1 span {
   padding-top: clamp(3rem, 7vw, 5.85rem);
 }
 
-.work:focus-visible {
+.work:focus-visible, .contact:focus-visible {
   outline: 2px solid var(--oxide);
   outline-offset: .5rem;
 }
@@ -216,7 +216,7 @@ h2 {
   line-height: 1.15;
 }
 
-.entry {
+.entry, .contact-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
   gap: 1.2rem 2.2rem;
@@ -230,7 +230,7 @@ h2 {
   line-height: 1.18;
 }
 
-.entry p {
+.entry p, .contact p {
   max-width: 62ch;
   margin: 0;
 }
@@ -285,6 +285,19 @@ h2 {
   font-size: .92rem;
 }
 
+.contact {
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.contact-inner {
+  background: #f0e6d5;
+  padding: clamp(1.3rem, 4vw, 2.3rem);
+}
+
+.contact h2 {
+  margin: 0;
+}
+
 .footer {
   padding-block: 1rem;
   background: var(--ink);
@@ -315,7 +328,7 @@ h2 {
     width: min(100%, 20rem);
   }
 
-  .entry {
+  .entry, .contact-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: .55rem;
   }

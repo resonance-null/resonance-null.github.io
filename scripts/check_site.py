@@ -3,6 +3,7 @@
 import json
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 SITE = Path(__file__).resolve().parents[1] / "docs"
@@ -72,6 +73,17 @@ def main():
         contributions_edition = CONTRIBUTIONS if lang == "en" else CONTRIBUTIONS + "/blob/main/README.uk.md"
         require({contributions_edition, LEZO_CHRONOLOGY} <= {link.get("href") for link in page["a"]},
                 f"{path}: missing contribution record or chronology link")
+
+        require(any(section.get("id") == "contact" and section.get("aria-labelledby") == "contact-title"
+                    for section in page["section"])
+                and any(link.get("href") == "#contact" for link in page["a"]),
+                f"{path}: missing contact navigation or destination")
+        contact_links = [urlsplit(link["href"]) for link in page["a"]
+                         if link["href"].startswith("mailto:")]
+        expected_subject = "Repository review" if lang == "en" else "Перевірка репозиторію"
+        require(any(link.path == "resonancenull@proton.me"
+                    and parse_qs(link.query) == {"subject": [expected_subject]}
+                    for link in contact_links), f"{path}: missing localized review email link")
 
         for tag, attribute in (("img", "src"), ("link", "href")):
             for element in page.get(tag, []):
