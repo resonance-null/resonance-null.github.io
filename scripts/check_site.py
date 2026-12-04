@@ -9,6 +9,7 @@ from xml.etree import ElementTree
 SITE = Path(__file__).resolve().parents[1] / "docs"
 ORIGIN = "https://resonance-null.github.io"
 EDITIONS = {"en": "/", "uk": "/uk/"}
+AUDIT_CASES = {"en": "/audits/curiousbenchmarks/", "uk": "/uk/audits/curiousbenchmarks/"}
 ALTERNATES = {**{lang: ORIGIN + route for lang, route in EDITIONS.items()},
               "x-default": ORIGIN + "/"}
 SHARE_IMAGE = ORIGIN + "/assets/share.jpg"
@@ -76,6 +77,8 @@ def main():
         audit_report = AUDITS + "/blob/main/curiousbenchmarks/2026-12-03/" + audit_edition
         require({audit_catalog, audit_report} <= {link.get("href") for link in page["a"]},
                 f"{path}: missing the audit catalog or report in {lang}")
+        require(AUDIT_CASES[lang] in {link.get("href") for link in page["a"]},
+                f"{path}: missing the localized CuriousBenchmarks case")
 
         contributions_edition = CONTRIBUTIONS if lang == "en" else CONTRIBUTIONS + "/blob/main/README.uk.md"
         require({contributions_edition, LEZO_CHRONOLOGY} <= {link.get("href") for link in page["a"]},
@@ -110,6 +113,24 @@ def main():
 
     require(len(titles) == len(EDITIONS), "The two editions need distinct share titles")
     require((SITE / "assets/share.jpg").is_file(), "Missing share card")
+    for lang, route in AUDIT_CASES.items():
+        path = SITE / route.lstrip("/") / "index.html"
+        case = Document(path).tags
+        meta = {tag.get("property", tag.get("name")): tag.get("content") for tag in case["meta"]}
+        image = f"/assets/share-curiousbenchmarks-{lang}.jpg"
+        require(case["html"] == [{"lang": lang}] and len(case["h1"]) == 1,
+                f"{path}: missing language or primary heading")
+        require(meta.get("og:url") == ORIGIN + route and meta.get("og:image") == ORIGIN + image
+                and meta.get("twitter:image") == ORIGIN + image,
+                f"{path}: mismatched share metadata")
+        require({link["hreflang"]: link["href"] for link in case["link"] if link["rel"] == "alternate"}
+                == {"en": ORIGIN + AUDIT_CASES["en"], "uk": ORIGIN + AUDIT_CASES["uk"],
+                    "x-default": ORIGIN + AUDIT_CASES["en"]}, f"{path}: invalid language alternates")
+        require(any(link["href"].endswith(f"/curiousbenchmarks-merged-{lang}.pdf") for link in case["a"]),
+                f"{path}: missing the updated language PDF")
+        for card in ("workflows", "ontology", "curiousbenchmarks"):
+            require((SITE / f"assets/share-{card}-{lang}.jpg").is_file(),
+                    f"Missing {card} social card for {lang}")
     missing = Document(SITE / "404.html").tags
     require(len(missing.get("h1", [])) == 1
             and {"name": "robots", "content": "noindex"} in missing["meta"],
@@ -123,6 +144,8 @@ def main():
     require(len(urls) == len(set(urls)) and all(url and url.startswith(ORIGIN + "/") for url in urls),
             "The sitemap must contain unique HTTPS URLs on this host")
     require(set(ALTERNATES.values()) <= set(urls), "The sitemap must contain both homepage URLs")
+    require({ORIGIN + route for route in AUDIT_CASES.values()} <= set(urls),
+            "The sitemap must contain both audit case URLs")
     text_urls = (SITE / "sitemap.txt").read_text(encoding="utf-8").splitlines()
     require(len(text_urls) == len(set(text_urls))
             and all(url.startswith(ORIGIN + "/") and not any(ch.isspace() for ch in url) for url in text_urls),

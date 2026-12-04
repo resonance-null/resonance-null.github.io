@@ -1,5 +1,7 @@
 https://resonance-null.github.io/
 https://resonance-null.github.io/uk/
+https://resonance-null.github.io/audits/curiousbenchmarks/
+https://resonance-null.github.io/uk/audits/curiousbenchmarks/
 https://resonance-null.github.io/evidence-gated-workflows/
 https://resonance-null.github.io/evidence-gated-workflows/uk.html
 https://resonance-null.github.io/evidence-gated-workflows/architecture.html
