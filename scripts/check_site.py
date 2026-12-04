@@ -13,6 +13,7 @@ ALTERNATES = {**{lang: ORIGIN + route for lang, route in EDITIONS.items()},
               "x-default": ORIGIN + "/"}
 SHARE_IMAGE = ORIGIN + "/assets/share.jpg"
 X_HANDLE = "@Resonance_Null"
+AUDITS = "https://github.com/resonance-null-backend/audits"
 CONTRIBUTIONS = "https://github.com/resonance-null-backend/open-source-contributions"
 LEZO_CHRONOLOGY = CONTRIBUTIONS + "/blob/main/benchmark-lezo/CHRONOLOGY.md"
 OFFICIAL_PROFILES = {
@@ -70,6 +71,12 @@ def main():
         other_lang = "uk" if lang == "en" else "en"
         require(any(link.get("href") == EDITIONS[other_lang] and link.get("lang") == other_lang
                     for link in page["a"]), f"{path}: missing visible language switch")
+        audit_edition = "README.md" if lang == "en" else "README.uk.md"
+        audit_catalog = AUDITS if lang == "en" else AUDITS + "/blob/main/" + audit_edition
+        audit_report = AUDITS + "/blob/main/curiousbenchmarks/2026-12-03/" + audit_edition
+        require({audit_catalog, audit_report} <= {link.get("href") for link in page["a"]},
+                f"{path}: missing the audit catalog or report in {lang}")
+
         contributions_edition = CONTRIBUTIONS if lang == "en" else CONTRIBUTIONS + "/blob/main/README.uk.md"
         require({contributions_edition, LEZO_CHRONOLOGY} <= {link.get("href") for link in page["a"]},
                 f"{path}: missing contribution record or chronology link")
