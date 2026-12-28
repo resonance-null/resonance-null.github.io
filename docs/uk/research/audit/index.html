@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Як ми перевіряли шість квантових бібліотек на ПК · Resonance Null</title>
+  <meta name="description" content="Що має зберегтися під час зміни подання? Шість прикладів, дев’ять звітів про помилки й дев’ять запропонованих правок з інструкціями для повторення.">
+  <link rel="canonical" href="https://resonance-null.github.io/uk/research/audit/">
+  <link rel="alternate" hreflang="en" href="https://resonance-null.github.io/research/audit/">
+  <link rel="alternate" hreflang="uk" href="https://resonance-null.github.io/uk/research/audit/">
+  <link rel="alternate" hreflang="x-default" href="https://resonance-null.github.io/research/audit/">
+  <link rel="alternate" type="application/rss+xml" href="/uk/research/feed.xml" title="Дослідницькі нотатки">
+  <link rel="icon" href="/assets/emblem.png">
+  <meta property="og:url" content="https://resonance-null.github.io/uk/research/audit/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="Resonance Null">
+  <meta property="og:title" content="Як ми перевіряли шість квантових бібліотек на ПК">
+  <meta property="og:description" content="Що має зберегтися під час зміни подання? Шість прикладів, дев’ять звітів про помилки й дев’ять запропонованих правок з інструкціями для повторення.">
+  <meta property="og:image" content="https://resonance-null.github.io/research/cards/audit-uk.jpg">
+  <meta property="og:image:alt" content="Resonance Null Ø · Як ми перевіряли шість квантових бібліотек на ПК">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Resonance_Null">
+  <meta name="twitter:image" content="https://resonance-null.github.io/research/cards/audit-uk.jpg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/research/notes.css">
+  <script defer src="/assets/contact-source.js"></script>
+  <script defer src="/research/notes.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Як ми перевіряли шість квантових бібліотек на ПК", "description": "Що має зберегтися під час зміни подання? Шість прикладів, дев’ять звітів про помилки й дев’ять запропонованих правок з інструкціями для повторення.", "image": "https://resonance-null.github.io/research/cards/audit-uk.jpg", "url": "https://resonance-null.github.io/uk/research/audit/", "inLanguage": "uk", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/uk/research/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">До змісту</a>
+  <header class="masthead"><div class="masthead-inner wrap">
+    <a class="brand" href="/uk/" data-carry-contact-source>Ø <span>Resonance Null</span></a>
+    <nav aria-label="Навігація"><a href="/uk/research/" data-carry-contact-source>Статті</a>
+      <a href="/research/audit/" class="language" lang="en" hreflang="en" data-carry-contact-source>English</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="intro"><div class="spread wrap">
+      <div class="headline"><div class="kicker">04 / 04　·　6 × 3</div><h1>Як ми перевіряли шість квантових бібліотек на ПК</h1>
+      <p>Що має зберегтися під час зміни подання? Шість прикладів, дев’ять звітів про помилки й дев’ять запропонованих правок з інструкціями для повторення.</p><a class="action" href="#read">Читати статтю ↓</a></div><div class="plate"><div class="facts"><div><b>06</b>бібліотек</div><div><b>09</b>звітів про помилки</div><div><b>09</b>пропозицій змін</div></div></div>
+    </div></div>
+    <div class="by wrap"><span>Resonance Null Ø</span><time datetime="2026-12-28">28 грудня 2026</time>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.md">Дані ↗</a></div>
+    <article class="paper" id="read"><p>Вісім комплексних чисел можуть описувати три кубіти. А можуть описувати чотирирівневу систему в парі з одним кубітом. Під час перетворення можна зберегти самі числа й змінити питання, яке ми до них ставимо.</p>
+<h2>Вісім чисел, два поділи</h2>
+<p>У <a href="https://github.com/Qiskit/qiskit/issues/17942">Qiskit #17942</a> ненульові амплітуди були тільки на позиціях 0 та 3. За розмірностей (4, 2) обидві відповідають рівню 0 підсистеми 1. Цю підсистему можна винести за дужки, отже ранг Шмідта для такого поділу дорівнює 1.</p>
+<p>Після переходу до матриці густини й назад ми отримали (2, 2, 2). Ті самі індекси тепер читаються як 000 і 011. Між цими двома доданками змінюється і підсистема 1, і решта регістра. Для нового поділу ранг дорівнює 2. Жодного фізичного вентиля заплутування при цьому не застосовували.</p>
+<h2>Яка перевірка відрізнить результати?</h2>
+<p>Ми шукали операції, для яких звична перевірка могла пройти навіть зі зміною поведінки. Спочатку фіксували, що саме виміряти. Потім звіряли з формулою, іншим поданням або теоремою в Lean. Ось шість випадків.</p>
+<ul><li><a href="https://github.com/Qiskit/qiskit/issues/17942">Qiskit</a> Розмірності після перетворення змінюють поділ системи.</li><li><a href="https://github.com/Qiskit/qiskit-aer/issues/2556">Qiskit Aer</a> Правильні позиції амплітуд, хибні ваги.</li><li><a href="https://github.com/quantumlib/Cirq/issues/8706">Cirq</a> Підстановка параметра змінює ймовірність з ½ до 1.</li><li><a href="https://github.com/PennyLaneAI/pennylane/pull/10867">PennyLane</a> Після спрощення змінюється знак середнього X.</li><li><a href="https://github.com/qutip/qutip/pull/3240">QuTiP</a> Перевірка збереження сліду може відхилити тотожний канал.</li><li><a href="https://github.com/Timeroot/Lean-QuantumInfo/pull/40">Lean-QuantumInfo</a> SWAP залишає на місці всі амплітуди.</li></ul>
+<h2>Що передали розробникам</h2>
+<p>27 грудня 2026 року ми подали дев’ять звітів про помилки у Qiskit, Aer і Cirq та дев’ять пропозицій змін до PennyLane, QuTiP і Lean-QuantumInfo. У <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/evidence/github.json">збереженому записі</a> шість із дев’яти PR були чернетками. Усі 18 звернень на той момент залишалися відкритими. Рішення щодо кожної пропозиції приймає команда відповідного проєкту.</p>
+<p>Працювали на домашньому ПК. Від початку завантаження вихідного коду до останнього звернення минуло 2 години 27 хвилин. Наступні перевірки й написання статей сюди не входять. Ми обирали конкретні операції, тому ці числа не дають підстав ранжувати бібліотеки чи оцінювати загальну частоту помилок.</p>
+<h2>Як повторити спостереження</h2>
+<p>Потрібні Git і Python 3.12 на Linux. Почніть із порожньої папки. Для зафіксованих версій пакетів створіть окреме середовище. Остання команда порівнює ваш результат із записаними спостереженнями, включно з неочікуваними.</p>
+<pre tabindex="0"><code>git clone https://github.com/resonance-null-backend/quantum-audit.git
+cd quantum-audit
+git checkout --detach e1fb57573a9315facf08a3c370c5b36a2aff78a6
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r reproduce/requirements.txt
+python reproduce/examples.py &gt; observed.json
+diff -u evidence/observed.json observed.json</code></pre>
+<p>Порожня різниця означає, що спостереження збіглися. Для оцінки правок відкрийте тести й обговорення кожного з <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.md">дев’яти PR</a>. <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/reproduce/README.md">Тест Aer на C++</a> — окремий експеримент.</p>
+
+          <aside>OpenAI Codex допомагав із дослідженням, кодом, перевірками та текстом. Resonance Null проводив цю роботу незалежно від команд бібліотек.
+          <a data-carry-contact-source href="/uk/#contact">Повідомити про неточність</a></aside>
+          <a class="next" data-carry-contact-source href="/uk/research/swap/">Далі · SWAP, який нічого не міняв →</a></article>
+  </main>
+  <footer class="wrap notesfoot"><a data-carry-contact-source href="/uk/research/">Дослідницькі нотатки</a>
+  <a href="/uk/research/feed.xml">RSS</a><a href="/uk/#contact" data-carry-contact-source>Контакт</a></footer>
+</body></html>

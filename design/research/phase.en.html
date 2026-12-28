@@ -1,0 +1,17 @@
+<p>Take a gate U and replace it by −U. On its own, the output changes by a common sign. All measurement probabilities are unchanged. Add one control qubit and the sign can decide the outcome.</p>
+<h2>A test with a pencil</h2>
+<p>Prepare the control in |+⟩. Let the target start in a unit vector u. Only the branch labelled 1 applies the gate, producing v. A Hadamard on the control recombines the branches. Its zero branch now holds (u + v)/2. So the probability of finding the original plus state is</p>
+<blockquote>P(+) = ‖u + v‖² / 4</blockquote>
+<p>If v = u, the answer is 1. If v = −u, it is 0. Both targets have exactly the same probabilities when measured in isolation. Multiplying <em>both</em> branches by the same phase still has no effect.</p>
+<h2>Two different ways to see the effect</h2>
+<p>In <a href="@cirq">Cirq #8706</a>, we prepared |+⟩|00⟩ and controlled a <code>PhasedISwapPowGate</code> with phase exponent 0 and global shift 0.5. We supplied exponent 1 directly, then repeated the calculation with a symbol resolved to 1 after adding the control.</p>
+<p>The numeric path gave P(+) = ½, consistent with a factor of <i>i</i> on the active branch. The symbolic path gave 1 on Cirq Core 1.8.0. You can compare the two paths in <a href="@examples">the Python example</a>. It computes the probability from the matrix without sampling.</p>
+<p>In <a href="@pl">PennyLane #10867</a> the operation was a simplification. U2(π/2, −π/2) is RX(−π/2). Replacing it by RX(3π/2) introduces a sign. With the target initially in |0⟩, the control’s X expectation changes from +1/√2 to −1/√2.</p>
+<h2>A small independent reference</h2>
+<p>Download <a href="@code/control.py" download>control.py</a> and run <code>python3 control.py</code>. It uses only Python’s standard library. The first three lines vary the phase on one branch. The final two use the first column of RX(θ).</p>
+<pre>phase 0.0π  P(+)=1.000000
+phase 0.5π  P(+)=0.500000
+phase 1.0π  P(+)=0.000000
+RX(-0.5π)  X=+0.707107
+RX(1.5π)  X=-0.707107</pre>
+<p>This calculation establishes the expected values. The linked report and draft patch describe how the libraries behaved. When a compiler may later add a control, retain the phase or track an explicit correction. Equality up to global phase is safe only when the surrounding operation respects it.</p>

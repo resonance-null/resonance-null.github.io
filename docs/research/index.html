@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantum software notes · Resonance Null</title>
+  <meta name="description" content="Four notes on testing quantum software. Start with a two-qubit swap, change one input and see what the usual tests miss.">
+  <link rel="canonical" href="https://resonance-null.github.io/research/">
+  <link rel="alternate" hreflang="en" href="https://resonance-null.github.io/research/">
+  <link rel="alternate" hreflang="uk" href="https://resonance-null.github.io/uk/research/">
+  <link rel="alternate" hreflang="x-default" href="https://resonance-null.github.io/research/">
+  <link rel="alternate" type="application/rss+xml" href="/research/feed.xml" title="Research notes">
+  <link rel="icon" href="/assets/emblem.png">
+  <meta property="og:url" content="https://resonance-null.github.io/research/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Resonance Null">
+  <meta property="og:title" content="Quantum software notes">
+  <meta property="og:description" content="Four notes on testing quantum software. Start with a two-qubit swap, change one input and see what the usual tests miss.">
+  <meta property="og:image" content="https://resonance-null.github.io/research/cards/index-en.jpg">
+  <meta property="og:image:alt" content="Resonance Null Ø · Quantum software notes">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Resonance_Null">
+  <meta name="twitter:image" content="https://resonance-null.github.io/research/cards/index-en.jpg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/research/notes.css">
+  <script defer src="/assets/contact-source.js"></script>
+  <script defer src="/research/notes.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "headline": "Quantum software notes", "description": "Four notes on testing quantum software. Start with a two-qubit swap, change one input and see what the usual tests miss.", "image": "https://resonance-null.github.io/research/cards/index-en.jpg", "url": "https://resonance-null.github.io/research/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "hasPart": [{"@type": "TechArticle", "url": "https://resonance-null.github.io/research/swap/", "headline": "The SWAP gate that never swapped"}, {"@type": "TechArticle", "url": "https://resonance-null.github.io/research/norm/", "headline": "One circuit, two different norms"}, {"@type": "TechArticle", "url": "https://resonance-null.github.io/research/phase/", "headline": "When a global phase becomes visible"}, {"@type": "TechArticle", "url": "https://resonance-null.github.io/research/audit/", "headline": "How we tested six quantum libraries on a PC"}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="masthead-inner wrap">
+    <a class="brand" href="/" data-carry-contact-source>Ø <span>Resonance Null</span></a>
+    <nav aria-label="Navigation"><a href="/research/" data-carry-contact-source>Research</a>
+      <a href="/uk/research/" class="language" lang="uk" hreflang="uk" data-carry-contact-source>Українська</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="intro"><div class="spread wrap">
+      <div class="headline"><div class="kicker">Research · Issue 01</div><h1>Quantum software notes</h1>
+      <p>Four notes on testing quantum software. Start with a two-qubit swap, change one input and see what the usual tests miss.</p><a class="action" data-carry-contact-source href="/research/swap/">Read the SWAP proof →</a></div><div class="plate"><div class="experiment" data-signature-moment="distinguish-swap">
+    <svg viewBox="0 0 396 215" aria-hidden="true">
+    <text x="44" y="19">Original</text><text x="191" y="19">Input</text><text x="352" y="19">SWAP</text><g data-wire="0" class="">
+        <path d="M70 55H163 M219 55C276 55 269 55 326 55"/>
+        <text x="44" y="61">|00⟩</text><text x="191" y="61">|00⟩</text>
+        <text x="352" y="61">|00⟩</text></g><g data-wire="1" class="lit">
+        <path d="M70 98H163 M219 98C276 98 269 141 326 141"/>
+        <text x="44" y="104">|01⟩</text><text x="191" y="104">|01⟩</text>
+        <text x="352" y="147">|10⟩</text></g><g data-wire="2" class="">
+        <path d="M70 141H163 M219 141C276 141 269 98 326 98"/>
+        <text x="44" y="147">|10⟩</text><text x="191" y="147">|10⟩</text>
+        <text x="352" y="104">|01⟩</text></g><g data-wire="3" class="">
+        <path d="M70 184H163 M219 184C276 184 269 184 326 184"/>
+        <text x="44" y="190">|11⟩</text><text x="191" y="190">|11⟩</text>
+        <text x="352" y="190">|11⟩</text></g></svg>
+    <div role="group" aria-label="Select input" hidden><button type="button" aria-pressed="false" data-ket="0">|00⟩</button><button type="button" aria-pressed="true" data-ket="1">|01⟩</button><button type="button" aria-pressed="false" data-ket="2">|10⟩</button><button type="button" aria-pressed="false" data-ket="3">|11⟩</button></div>
+    <output data-same="Same output" data-diff="Different outputs" aria-live="polite">Different outputs · Original |01⟩ · SWAP |10⟩</output></div></div>
+    </div></div>
+    <div class="by wrap"><span>Resonance Null Ø</span><time datetime="2026-12-28">28 December 2026</time>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.en.md">Evidence ↗</a></div>
+    <section class="list wrap" aria-label="Research notes"><article><b aria-hidden="true">01</b><div><h2><a href="/research/swap/" data-carry-contact-source>The SWAP gate that never swapped</a></h2>
+            <p>The identity passes both the unitarity test and the double swap test. Which inputs expose the difference?</p></div><span aria-hidden="true">↗</span></article><article><b aria-hidden="true">02</b><div><h2><a href="/research/norm/" data-carry-contact-source>One circuit, two different norms</a></h2>
+            <p>Two simulation methods gave squared norms of 1 and 2. Renormalizing the second result still gives the wrong answer.</p></div><span aria-hidden="true">↗</span></article><article><b aria-hidden="true">03</b><div><h2><a href="/research/phase/" data-carry-contact-source>When a global phase becomes visible</a></h2>
+            <p>A harmless sign change on a single gate can flip what you measure on a control qubit. A short Python calculation shows why.</p></div><span aria-hidden="true">↗</span></article><article><b aria-hidden="true">04</b><div><h2><a href="/research/audit/" data-carry-contact-source>How we tested six quantum libraries on a PC</a></h2>
+            <p>What survives a change of representation? Six examples, nine issue reports and nine proposed fixes, with a way to repeat the checks.</p></div><span aria-hidden="true">↗</span></article></section>
+        <aside class="wrap end">Independent research by Resonance Null. OpenAI Codex assisted with the investigation, code, testing and writing.
+        <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.en.md">All 18 submissions on GitHub</a></aside>
+  </main>
+  <footer class="wrap notesfoot"><a data-carry-contact-source href="/research/">Research notes</a>
+  <a href="/research/feed.xml">RSS</a><a href="/#contact" data-carry-contact-source>Contact</a></footer>
+</body></html>

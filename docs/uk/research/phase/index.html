@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Коли глобальну фазу стає видно · Resonance Null</title>
+  <meta name="description" content="Зміна знака, непомітна на окремому вентилі, може змінити результат на керувальному кубіті. Короткий розрахунок на Python показує, як це працює.">
+  <link rel="canonical" href="https://resonance-null.github.io/uk/research/phase/">
+  <link rel="alternate" hreflang="en" href="https://resonance-null.github.io/research/phase/">
+  <link rel="alternate" hreflang="uk" href="https://resonance-null.github.io/uk/research/phase/">
+  <link rel="alternate" hreflang="x-default" href="https://resonance-null.github.io/research/phase/">
+  <link rel="alternate" type="application/rss+xml" href="/uk/research/feed.xml" title="Дослідницькі нотатки">
+  <link rel="icon" href="/assets/emblem.png">
+  <meta property="og:url" content="https://resonance-null.github.io/uk/research/phase/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="Resonance Null">
+  <meta property="og:title" content="Коли глобальну фазу стає видно">
+  <meta property="og:description" content="Зміна знака, непомітна на окремому вентилі, може змінити результат на керувальному кубіті. Короткий розрахунок на Python показує, як це працює.">
+  <meta property="og:image" content="https://resonance-null.github.io/research/cards/phase-uk.jpg">
+  <meta property="og:image:alt" content="Resonance Null Ø · Коли глобальну фазу стає видно">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Resonance_Null">
+  <meta name="twitter:image" content="https://resonance-null.github.io/research/cards/phase-uk.jpg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/research/notes.css">
+  <script defer src="/assets/contact-source.js"></script>
+  <script defer src="/research/notes.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Коли глобальну фазу стає видно", "description": "Зміна знака, непомітна на окремому вентилі, може змінити результат на керувальному кубіті. Короткий розрахунок на Python показує, як це працює.", "image": "https://resonance-null.github.io/research/cards/phase-uk.jpg", "url": "https://resonance-null.github.io/uk/research/phase/", "inLanguage": "uk", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/uk/research/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">До змісту</a>
+  <header class="masthead"><div class="masthead-inner wrap">
+    <a class="brand" href="/uk/" data-carry-contact-source>Ø <span>Resonance Null</span></a>
+    <nav aria-label="Навігація"><a href="/uk/research/" data-carry-contact-source>Статті</a>
+      <a href="/research/phase/" class="language" lang="en" hreflang="en" data-carry-contact-source>English</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="intro"><div class="spread wrap">
+      <div class="headline"><div class="kicker">03 / 04　·　Cirq · PennyLane</div><h1>Коли глобальну фазу стає видно</h1>
+      <p>Зміна знака, непомітна на окремому вентилі, може змінити результат на керувальному кубіті. Короткий розрахунок на Python показує, як це працює.</p><a class="action" href="#read">Читати статтю ↓</a></div><div class="plate"><div class="phase" data-signature-moment="relative-phase">
+        <div><span>P(+)</span><output aria-live="polite">0.50</output></div>
+        <input aria-label="Фаза однієї гілки" type="range" min="0" max="180" value="90" hidden>
+        <p>φ = <b>90°</b> · P(+) = (1 + cos φ) / 2</p></div></div>
+    </div></div>
+    <div class="by wrap"><span>Resonance Null Ø</span><time datetime="2026-12-28">28 грудня 2026</time>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.md">Дані ↗</a></div>
+    <article class="paper" id="read"><p>Замінимо вентиль U на −U. Окремо взятий вентиль змінить спільний знак усіх амплітуд, а ймовірності вимірювання залишаться ті самі. Додамо один керувальний кубіт, і знак може визначити результат.</p>
+<h2>Перевірка на папері</h2>
+<p>Підготуємо керувальний кубіт у стані |+⟩. Цільова система починає в одиничному векторі u. Лише в гілці 1 застосовуємо вентиль і отримуємо v. Вентиль Адамара на керувальному кубіті знову поєднує гілки. У нульовій гілці маємо (u + v)/2. Отже, ймовірність знову побачити стан «плюс» дорівнює</p>
+<blockquote>P(+) = ‖u + v‖² / 4</blockquote>
+<p>Якщо v = u, відповідь 1. Якщо v = −u, відповідь 0. Самі по собі обидва цільові стани дають однакові ймовірності. Множення <em>обох</em> гілок на ту саму фазу й далі нічого не змінює.</p>
+<h2>Два різні прояви</h2>
+<p>У <a href="https://github.com/quantumlib/Cirq/issues/8706">Cirq #8706</a> ми підготували |+⟩|00⟩ і додали керування до <code>PhasedISwapPowGate</code> з параметрами <code>phase_exponent=0</code> і <code>global_shift=0.5</code>. Спершу задали показник степеня 1 числом. Потім підставили одиницю замість символу вже після додавання керування.</p>
+<p>Числовий варіант дав P(+) = ½, як і очікуємо для множника <i>i</i> на активній гілці. Символьний варіант у Cirq Core 1.8.0 дав 1. У <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/reproduce/examples.py">прикладі на Python</a> обидва значення обчислено з матриці без випадкових вимірювань.</p>
+<p>У <a href="https://github.com/PennyLaneAI/pennylane/pull/10867">PennyLane #10867</a> справа була у спрощенні. U2(π/2, −π/2) дорівнює RX(−π/2). Підстановка RX(3π/2) змінює знак. Коли цільовий кубіт починає в |0⟩, середнє значення X на керувальному переходить від +1/√2 до −1/√2.</p>
+<h2>Незалежний розрахунок</h2>
+<p>Завантажте <a href="/research/code/control.py" download>control.py</a> і виконайте <code>python3 control.py</code>. Достатньо стандартної бібліотеки Python. Перші три рядки змінюють фазу однієї гілки. Останні два використовують перший стовпець RX(θ).</p>
+<pre>phase 0.0π  P(+)=1.000000
+phase 0.5π  P(+)=0.500000
+phase 1.0π  P(+)=0.000000
+RX(-0.5π)  X=+0.707107
+RX(1.5π)  X=-0.707107</pre>
+<p>Цей розрахунок дає очікувані значення. Фактичну поведінку бібліотек описано у звіті та чернетці правки за посиланнями вище. Якщо компілятор пізніше може додати керування, фазу варто зберегти або явно компенсувати. Еквівалентність з точністю до глобальної фази працює лише в контексті, який її зберігає.</p>
+
+          <aside>OpenAI Codex допомагав із дослідженням, кодом, перевірками та текстом. Resonance Null проводив цю роботу незалежно від команд бібліотек.
+          <a data-carry-contact-source href="/uk/#contact">Повідомити про неточність</a></aside>
+          <a class="next" data-carry-contact-source href="/uk/research/audit/">Далі · Як ми перевіряли шість квантових бібліотек на ПК →</a></article>
+  </main>
+  <footer class="wrap notesfoot"><a data-carry-contact-source href="/uk/research/">Дослідницькі нотатки</a>
+  <a href="/uk/research/feed.xml">RSS</a><a href="/uk/#contact" data-carry-contact-source>Контакт</a></footer>
+</body></html>

@@ -1,0 +1,98 @@
+.brand {display:flex;align-items:center;gap:.65rem;color:var(--paper);font:2rem var(--serif);text-decoration:none}
+.brand span,.kicker,.by,.list b,.notesfoot,.experiment output,.bars small {font:500 .84rem/1.5 var(--sans);letter-spacing:.025em}
+.brand span {font-weight:650;font-size:1rem}
+.intro {background:var(--ink);color:var(--paper)}
+.spread {display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:7%;padding-block:clamp(2.6rem,6vw,5.1rem)}
+.headline {min-width:0}
+.kicker {text-transform:uppercase;letter-spacing:.12em;color:#e3b78a;font-size:.78rem}
+h1 {font-size:clamp(2.85rem,5.1vw,4.35rem);line-height:1.08;letter-spacing:-.043em;margin:1.15rem 0;text-wrap:balance}
+.headline p {margin:1.3rem 0 1.6rem;color:#e2dbd6;font-size:clamp(1rem,1.4vw,1.18rem);max-width:48ch;line-height:1.56}
+.action {display:inline-flex;min-height:44px;align-items:center;font-weight:600;color:#f5cea1}
+.plate {width:100%;min-width:0}
+.experiment svg {display:block;width:100%;overflow:visible}
+.experiment text {fill:#e2c197;text-anchor:middle;font:14px var(--sans)}
+.experiment g text {fill:#acaeb9;font:18px monospace}
+.experiment path {fill:none;stroke:#626575;stroke-width:1.4}
+.experiment .lit path {stroke:#eac18a;stroke-width:3}
+.experiment .lit text {fill:#ffdead;font-weight:bold}
+.experiment [role=group]:not([hidden]) {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:.6rem 0}
+.experiment button {color:var(--paper);background:none;border:1px solid #83838c;border-radius:4px;cursor:pointer;font:1rem monospace;min-height:46px}
+.experiment button[aria-pressed=true] {background:#f4cd9d;color:var(--ink);border-color:#f4cd9d}
+button:focus-visible,input:focus-visible {outline:2px solid #f4cd9d;outline-offset:3px}
+.experiment output {display:block;text-align:center;padding-top:.7rem;min-height:2.5rem;color:var(--paper);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference) {
+ .experiment .lit path {animation:show .38s ease-out}
+ @keyframes show {from {stroke-dasharray:0 180} to {stroke-dasharray:180 180}}
+ .list h2 a,.experiment button {transition:background .15s,color .15s}
+}
+.by,.notesfoot {display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;padding-block:1.2rem;border-bottom:1px solid var(--rule)}
+.by a {margin-left:auto}
+.list {padding:1rem 0 3rem}
+.list article {display:grid;grid-template-columns:1fr 8fr 1fr;gap:1rem;padding:2.3rem 0;border-bottom:1px solid var(--rule)}
+.list b,.list span {color:var(--oxide);padding-top:.4rem;font-variant-numeric:tabular-nums}
+.list span {text-align:right;font-size:1.35rem}
+.list h2,.paper h2 {font-size:clamp(1.7rem,3.2vw,2.52rem);line-height:1.2;text-wrap:balance}
+.list h2 a {text-decoration:none}
+.list h2 a:hover,.list h2 a:focus-visible {color:var(--oxide);text-decoration:underline;text-decoration-thickness:1px}
+.list p {max-width:67ch;margin:.7rem 0 0;font-size:1.05rem}
+.paper {max-width:41rem;width:90%;margin:clamp(2rem,4vw,4.3rem) auto;font:1.115rem/1.75 var(--sans)}
+.paper > p:first-child {font:1.49rem/1.55 var(--serif);letter-spacing:-.015em}
+.paper h2 {margin-top:2.8rem}
+.paper p {margin-block:1.05rem}
+.paper a,.by a,.end a {color:var(--oxide);text-decoration-thickness:1px}
+.paper a,.paper code {overflow-wrap:anywhere}
+.paper code {font: .92em monospace}
+.paper pre {overflow:auto;background:var(--ink);color:var(--paper);font: .98rem/1.6 monospace;padding:1.35rem;margin:1.7rem 0}
+.paper pre code {font:inherit}
+.paper blockquote {color:var(--oxide);font:clamp(1.32rem,3.5vw,1.78rem)/1.6 var(--serif);margin:1.65rem 0;padding-left:1rem;border-left:3px solid}
+.paper li {padding:.37em 0}
+aside {font: .96rem/1.65 var(--sans);margin:2.7rem 0 1.35rem;border-top:1px solid var(--rule);padding-top:1.2rem}
+.end {margin-block:0 3rem;padding:0;border:0}
+.next {display:block;font:1.5rem/1.4 var(--serif);margin-top:2rem}
+.notesfoot {border-block:1px solid var(--rule);margin-top:2rem;justify-content:space-between}
+.phase>div {display:flex;justify-content:space-between;align-items:baseline;color:#f2cfa0;font:clamp(3rem,6vw,5.5rem)/1 var(--serif);font-variant-numeric:tabular-nums}
+.phase input {width:100%;height:44px;accent-color:#f3c492;cursor:pointer;margin:1.1rem 0 0}
+.phase p {text-align:center;margin:0;font:1rem/2 var(--sans);font-variant-numeric:tabular-nums}
+.bars {font-variant-numeric:tabular-nums}
+.bars strong {float:right}
+.bars div {display:flex;margin:.75rem 0 2rem;height:2.4rem}
+.bars i {background:#f4cd9d;width:50%}
+.bars i+i {background:#d3866b;border-left:3px solid var(--ink)}
+.bars div:first-of-type i:first-child {width:32%}
+.bars div:first-of-type i:last-child {width:18%}
+.facts div {display:flex;align-items:center;gap:1.5rem;border-top:1px solid #595b64;padding:.9rem 0;font-size:1.1rem}
+.facts b {font:3.25rem/1.1 var(--serif);color:#f4cd9d;font-variant-numeric:tabular-nums}
+table {border-collapse:collapse;font:1rem/1.45 var(--sans);width:100%;font-variant-numeric:tabular-nums;margin:2.1rem 0}
+caption {text-align:left;color:var(--oxide);font-weight:bold;padding-bottom:.5rem}
+th,td {padding:.65rem 0;text-align:left;border-bottom:1px solid var(--rule)}
+th {width:38%;font-weight:500}
+td:last-child {width:3rem;text-align:right}
+td span {display:block;background:var(--oxide);height:.84rem}
+@media (max-width:800px){
+ .spread {grid-template-columns:1fr;gap:1.6rem;padding-block:2.2rem 1.55rem}
+ h1 {font-size:clamp(2.25rem,8vw,3.55rem);text-wrap:pretty;letter-spacing:-.035em;margin:.9rem 0}
+ .headline p {margin:.75rem 0 .45rem}
+ .plate {max-width:26rem;justify-self:center}
+ .list article {grid-template-columns:1.8rem 1fr;gap:.4rem;padding:1.8rem 0}
+ .list span {display:none}
+ .by {gap:.6rem;font-size:.76rem}
+ .paper {font-size:1.04rem}
+ .paper > p:first-child {font-size:1.33rem}
+ .paper pre {font-size:.87rem;padding:1rem}
+ .facts div {font-size:1rem}
+ .facts b {font-size:2.25rem}
+ .brand span {font-size:.87rem}
+}
+@media (max-width:480px){
+ .brand span {display:none}
+ .experiment output {font-size:.76rem;letter-spacing:0}
+ .masthead-inner {min-height:3.7rem}
+}
+@media print {
+ .masthead,.action,.notesfoot,.next,.experiment [role=group],.phase input {display:none!important}
+ .intro,.plate,.paper pre {color:var(--ink);background:white}
+ .headline p,.kicker {color:var(--ink)}
+ .plate {display:none}
+ .spread {display:block}
+ .paper pre {white-space:pre-wrap;overflow-wrap:anywhere}
+}

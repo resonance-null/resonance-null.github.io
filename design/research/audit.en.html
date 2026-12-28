@@ -1,0 +1,14 @@
+<p>A vector of eight complex numbers can describe three qubits. It can also describe a four-level system paired with one qubit. A conversion can preserve the numbers and change the question you will ask of them.</p>
+<h2>Eight numbers, two partitions</h2>
+<p>In <a href="@qiskit">Qiskit #17942</a>, the only nonzero amplitudes were at indices 0 and 3. With dimensions (4, 2), both entries belong to level 0 of subsystem 1. That subsystem factors out, so the Schmidt rank across this cut is 1.</p>
+<p>After a round trip through a density matrix we got (2, 2, 2). The same indices now read 000 and 011. Subsystem 1 differs between the two terms, and so does the rest of the register. Across the new cut, the rank is 2. The calculation now describes a different partition. No physical entangling gate was applied.</p>
+<h2>Choose a test that can tell the difference</h2>
+<p>We looked for operations where a familiar check could pass even if the operation had changed. For each, we wrote down an observable first. We then used a formula, a second representation or a Lean theorem as a reference. These are six of the cases.</p>
+@cases
+<h2>What went upstream</h2>
+<p>On 27 December 2026 we filed nine issues across Qiskit, Aer and Cirq and proposed nine changes across PennyLane, QuTiP and Lean-QuantumInfo. The <a href="@snapshot">dated record</a> lists six drafts among those nine PRs. All 18 submissions were open when recorded. Each project decides how to classify a report and whether to accept a change.</p>
+<p>We worked on a home PC. The interval from the first source checkouts to the last submission was 2 hours 27 minutes. That window excludes subsequent verification and writing. We selected specific operations, so these counts cannot rank the libraries or estimate their overall defect rates.</p>
+<h2>Reproduce the observations</h2>
+<p>With Git and Python 3.12 on Linux, run these commands from an empty directory. Use an isolated environment for the pinned packages. The last line compares your output with the original observations, including the unexpected ones.</p>
+@replay
+<p>A clean comparison means the observations match. To assess the proposed fixes, follow the tests and discussion on each of the <a href="@report">nine pull requests</a>. The <a href="@grid">native Aer probe</a> is a separate experiment.</p>

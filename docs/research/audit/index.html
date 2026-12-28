@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How we tested six quantum libraries on a PC · Resonance Null</title>
+  <meta name="description" content="What survives a change of representation? Six examples, nine issue reports and nine proposed fixes, with a way to repeat the checks.">
+  <link rel="canonical" href="https://resonance-null.github.io/research/audit/">
+  <link rel="alternate" hreflang="en" href="https://resonance-null.github.io/research/audit/">
+  <link rel="alternate" hreflang="uk" href="https://resonance-null.github.io/uk/research/audit/">
+  <link rel="alternate" hreflang="x-default" href="https://resonance-null.github.io/research/audit/">
+  <link rel="alternate" type="application/rss+xml" href="/research/feed.xml" title="Research notes">
+  <link rel="icon" href="/assets/emblem.png">
+  <meta property="og:url" content="https://resonance-null.github.io/research/audit/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Resonance Null">
+  <meta property="og:title" content="How we tested six quantum libraries on a PC">
+  <meta property="og:description" content="What survives a change of representation? Six examples, nine issue reports and nine proposed fixes, with a way to repeat the checks.">
+  <meta property="og:image" content="https://resonance-null.github.io/research/cards/audit-en.jpg">
+  <meta property="og:image:alt" content="Resonance Null Ø · How we tested six quantum libraries on a PC">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Resonance_Null">
+  <meta name="twitter:image" content="https://resonance-null.github.io/research/cards/audit-en.jpg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/research/notes.css">
+  <script defer src="/assets/contact-source.js"></script>
+  <script defer src="/research/notes.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How we tested six quantum libraries on a PC", "description": "What survives a change of representation? Six examples, nine issue reports and nine proposed fixes, with a way to repeat the checks.", "image": "https://resonance-null.github.io/research/cards/audit-en.jpg", "url": "https://resonance-null.github.io/research/audit/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/research/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="masthead-inner wrap">
+    <a class="brand" href="/" data-carry-contact-source>Ø <span>Resonance Null</span></a>
+    <nav aria-label="Navigation"><a href="/research/" data-carry-contact-source>Research</a>
+      <a href="/uk/research/audit/" class="language" lang="uk" hreflang="uk" data-carry-contact-source>Українська</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="intro"><div class="spread wrap">
+      <div class="headline"><div class="kicker">04 / 04　·　6 × 3</div><h1>How we tested six quantum libraries on a PC</h1>
+      <p>What survives a change of representation? Six examples, nine issue reports and nine proposed fixes, with a way to repeat the checks.</p><a class="action" href="#read">Read the note ↓</a></div><div class="plate"><div class="facts"><div><b>06</b>libraries</div><div><b>09</b>issue reports</div><div><b>09</b>proposed fixes</div></div></div>
+    </div></div>
+    <div class="by wrap"><span>Resonance Null Ø</span><time datetime="2026-12-28">28 December 2026</time>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.en.md">Evidence ↗</a></div>
+    <article class="paper" id="read"><p>A vector of eight complex numbers can describe three qubits. It can also describe a four-level system paired with one qubit. A conversion can preserve the numbers and change the question you will ask of them.</p>
+<h2>Eight numbers, two partitions</h2>
+<p>In <a href="https://github.com/Qiskit/qiskit/issues/17942">Qiskit #17942</a>, the only nonzero amplitudes were at indices 0 and 3. With dimensions (4, 2), both entries belong to level 0 of subsystem 1. That subsystem factors out, so the Schmidt rank across this cut is 1.</p>
+<p>After a round trip through a density matrix we got (2, 2, 2). The same indices now read 000 and 011. Subsystem 1 differs between the two terms, and so does the rest of the register. Across the new cut, the rank is 2. The calculation now describes a different partition. No physical entangling gate was applied.</p>
+<h2>Choose a test that can tell the difference</h2>
+<p>We looked for operations where a familiar check could pass even if the operation had changed. For each, we wrote down an observable first. We then used a formula, a second representation or a Lean theorem as a reference. These are six of the cases.</p>
+<ul><li><a href="https://github.com/Qiskit/qiskit/issues/17942">Qiskit</a> Recovered dimensions change the subsystem split.</li><li><a href="https://github.com/Qiskit/qiskit-aer/issues/2556">Qiskit Aer</a> The right positions carry the wrong weights.</li><li><a href="https://github.com/quantumlib/Cirq/issues/8706">Cirq</a> Resolving a parameter changes P(+) from ½ to 1.</li><li><a href="https://github.com/PennyLaneAI/pennylane/pull/10867">PennyLane</a> Simplifying a rotation flips the sign of the X expectation.</li><li><a href="https://github.com/qutip/qutip/pull/3240">QuTiP</a> A trace preservation check can reject the identity channel.</li><li><a href="https://github.com/Timeroot/Lean-QuantumInfo/pull/40">Lean-QuantumInfo</a> A SWAP leaves all amplitudes in place.</li></ul>
+<h2>What went upstream</h2>
+<p>On 27 December 2026 we filed nine issues across Qiskit, Aer and Cirq and proposed nine changes across PennyLane, QuTiP and Lean-QuantumInfo. The <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/evidence/github.json">dated record</a> lists six drafts among those nine PRs. All 18 submissions were open when recorded. Each project decides how to classify a report and whether to accept a change.</p>
+<p>We worked on a home PC. The interval from the first source checkouts to the last submission was 2 hours 27 minutes. That window excludes subsequent verification and writing. We selected specific operations, so these counts cannot rank the libraries or estimate their overall defect rates.</p>
+<h2>Reproduce the observations</h2>
+<p>With Git and Python 3.12 on Linux, run these commands from an empty directory. Use an isolated environment for the pinned packages. The last line compares your output with the original observations, including the unexpected ones.</p>
+<pre tabindex="0"><code>git clone https://github.com/resonance-null-backend/quantum-audit.git
+cd quantum-audit
+git checkout --detach e1fb57573a9315facf08a3c370c5b36a2aff78a6
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r reproduce/requirements.txt
+python reproduce/examples.py &gt; observed.json
+diff -u evidence/observed.json observed.json</code></pre>
+<p>A clean comparison means the observations match. To assess the proposed fixes, follow the tests and discussion on each of the <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.en.md">nine pull requests</a>. The <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/reproduce/README.md">native Aer probe</a> is a separate experiment.</p>
+
+          <aside>OpenAI Codex assisted with investigation, code, testing and writing. Resonance Null carried out this work independently of the library maintainers.
+          <a data-carry-contact-source href="/#contact">Report a correction</a></aside>
+          <a class="next" data-carry-contact-source href="/research/swap/">Next · The SWAP gate that never swapped →</a></article>
+  </main>
+  <footer class="wrap notesfoot"><a data-carry-contact-source href="/research/">Research notes</a>
+  <a href="/research/feed.xml">RSS</a><a href="/#contact" data-carry-contact-source>Contact</a></footer>
+</body></html>
