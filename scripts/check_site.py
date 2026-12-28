@@ -67,6 +67,10 @@ def check_research(urls):
             require(meta["og:url"] == url and meta["twitter:image"] == card
                     and card.startswith(ORIGIN + "/research/cards/")
                     and (SITE / urlsplit(card).path.lstrip("/")).is_file(), f"{route}: preview")
+            kit = "https://github.com/resonance-null-backend/quantum-audit/releases/"
+            release = kit + "tag/v1.0.0"
+            pdf = kit + "download/v1.0.0/Quantum-software-notes-" + lang.upper() + ".pdf"
+            require({release, pdf} <= {a["href"] for a in page["a"]}, f"{route}: report links")
             for tag in page["a"]:
                 link = urlsplit(tag["href"])
                 if link.netloc or not link.path:
