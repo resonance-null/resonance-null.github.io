@@ -1,0 +1,16 @@
+<p>We asked two simulation methods on a CPU to save the state of the same three qubits. Both put the nonzero amplitudes at exactly the right addresses. One gave both branches equal weight. A test that checked only which outcomes were possible would have passed.</p>
+<h2>Do the arithmetic before running the circuit</h2>
+<p>Start with three zeroes. Flip qubit 2. Prepare qubits 0 and 1 together with amplitudes 0.8 on 00 and 0.6<i>i</i> on 11. In the order q₂q₁q₀ the expected state is</p>
+<blockquote>0.8 |100⟩ + 0.6<i>i</i> |111⟩</blockquote>
+<p>Only indices 4 and 7 can contribute. Squaring the magnitudes gives 0.64 and 0.36. The sum is 1. This gives us a reference independent of either simulator.</p>
+<h2>Read the saved amplitudes</h2>
+<p>We used CPython 3.12, Qiskit 2.6.3 and Aer 0.18.4 on Linux. In a fresh virtual environment install <code>qiskit==2.6.3 qiskit-aer==0.18.4</code> with pip. <a href="@code/norm.py" download>Download norm.py</a> and run <code>python norm.py</code>.</p>
+@norm
+<p>The dense statevector returned 0.64 and 0.36 after squaring. The matrix product state (MPS) method returned 1 and 1. Their sum, 2, is the squared norm of the saved vector. No frequencies were sampled. Dividing by 2 would hide one problem and leave another. The resulting 50/50 split still misses 64/36.</p>
+<h2>Separate three effects</h2>
+<p>In a second experiment we called the C++ MPS implementation at <a href="@aersrc">cb25c058</a> directly. This time the prepared pairs had real amplitudes. We compared the full outer product of each output with an independently placed reference. This comparison tolerates a common phase and preserves the scale of the vector.</p>
+<p>We tried two SVD modes, two swap directions and eight seeds. Each of those 32 configurations ran 24 cases. A nonfinite result or a maximum absolute entry difference above 10⁻⁹ counted as a mismatch.</p>
+@table
+<p>For this pair the Schmidt coefficients are 0.8 and 0.6. They carry the branch weights. In our local experiment, preserving those coefficients when preparing the block fixed the 96 weight cases. The other two families of discrepancies remained.</p>
+<p><a href="@aer">Pair weights</a>, <a href="@aer2">an untouched Bell pair</a> and <a href="@aer3">wire order after reinitialization</a> each responded to a different local change. The three changes together left zero mismatches on this grid. All 256 controls matched on every build.</p>
+<p><strong>What you can repeat.</strong> The <a href="@grid">public C++ probe</a> reproduces all seven baseline rows. The other four columns in the <a href="@csv">recorded data</a> come from our local experimental builds. Those patches are outside the public kit. Repeated inputs and deliberately chosen cases make this grid unsuitable for estimating how often an arbitrary circuit fails.</p>

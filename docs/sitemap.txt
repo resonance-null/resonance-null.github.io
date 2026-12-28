@@ -12,3 +12,13 @@ https://resonance-null.github.io/ai-ontology/en/
 https://resonance-null.github.io/ai-ontology/research/
 https://resonance-null.github.io/ai-ontology/ontology/
 https://resonance-null.github.io/ai-ontology/note/
+https://resonance-null.github.io/research/
+https://resonance-null.github.io/research/swap/
+https://resonance-null.github.io/research/norm/
+https://resonance-null.github.io/research/phase/
+https://resonance-null.github.io/research/audit/
+https://resonance-null.github.io/uk/research/
+https://resonance-null.github.io/uk/research/swap/
+https://resonance-null.github.io/uk/research/norm/
+https://resonance-null.github.io/uk/research/phase/
+https://resonance-null.github.io/uk/research/audit/

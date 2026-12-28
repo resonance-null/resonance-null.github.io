@@ -41,6 +41,42 @@ def require(condition, why):
         raise SystemExit(why)
 
 
+def check_research(urls):
+    for lang, root in EDITIONS.items():
+        here = root + "research/"
+        home = Document(SITE / root.strip("/") / "index.html").tags
+        require(any(tag["href"] == here for tag in home["a"]), f"{root}: missing research link")
+        feed = ElementTree.parse(SITE / here.strip("/") / "feed.xml")
+        articles = [item.findtext("link") for item in feed.findall("./channel/item")]
+        expected = [ORIGIN + here + key + "/" for key in ("swap", "norm", "phase", "audit")]
+        require(articles == expected, f"{here}: research feed mismatch")
+        for url in [ORIGIN + here, *articles]:
+            route = urlsplit(url).path
+            path = SITE / route.strip("/") / "index.html"
+            page = Document(path).tags
+            require(url in urls and len(page["h1"]) == 1 and page["html"] == [{"lang": lang}],
+                    f"{route}: sitemap, heading or language")
+            require([tag["href"] for tag in page["link"] if tag["rel"] == "canonical"] == [url],
+                    f"{route}: verify canonical URL")
+            en = ORIGIN + route.removeprefix("/uk") if lang == "uk" else url
+            alternates = {tag["hreflang"]: tag["href"] for tag in page["link"] if "hreflang" in tag}
+            require(alternates == {"en": en, "uk": en.replace(ORIGIN, ORIGIN + "/uk"), "x-default": en},
+                    f"{route}: language pairing")
+            meta = {tag.get("property", tag.get("name")): tag.get("content") for tag in page["meta"]}
+            card = meta["og:image"]
+            require(meta["og:url"] == url and meta["twitter:image"] == card
+                    and card.startswith(ORIGIN + "/research/cards/")
+                    and (SITE / urlsplit(card).path.lstrip("/")).is_file(), f"{route}: preview")
+            for tag in page["a"]:
+                link = urlsplit(tag["href"])
+                if link.netloc or not link.path:
+                    continue
+                target = SITE / link.path.lstrip("/")
+                if link.path.endswith("/"):
+                    target /= "index.html"
+                require(target.is_file(), f"{route}: missing {link.path}")
+
+
 def main():
     require((SITE / CONTACT_SOURCE_SCRIPT.lstrip("/")).is_file(), "Missing contact source script")
     titles = set()
@@ -166,6 +202,7 @@ def main():
     robots = set((SITE / "robots.txt").read_text(encoding="utf-8").splitlines())
     require({f"Sitemap: {ORIGIN}/sitemap.xml", f"Sitemap: {ORIGIN}/sitemap.txt"} <= robots,
             "The host robots.txt must advertise both root sitemap formats")
+    check_research(urls)
     print(f"Verified both homepages, the 404 page, share card, {len(urls)} XML and {len(text_urls)} text sitemap URLs")
 
 

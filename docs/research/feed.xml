@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Resonance Null Ø · Quantum software notes</title>
+    <link>https://resonance-null.github.io/research/</link>
+    <description>Four notes on testing quantum software. Start with a two-qubit swap, change one input and see what the usual tests miss.</description>
+    <language>en</language>
+    <item>
+      <title>The SWAP gate that never swapped</title>
+      <description>The identity passes both the unitarity test and the double swap test. Which inputs expose the difference?</description>
+      <link>https://resonance-null.github.io/research/swap/</link>
+      <guid>https://resonance-null.github.io/research/swap/</guid>
+      <pubDate>Mon, 28 Dec 2026 05:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>One circuit, two different norms</title>
+      <description>Two simulation methods gave squared norms of 1 and 2. Renormalizing the second result still gives the wrong answer.</description>
+      <link>https://resonance-null.github.io/research/norm/</link>
+      <guid>https://resonance-null.github.io/research/norm/</guid>
+      <pubDate>Mon, 28 Dec 2026 05:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>When a global phase becomes visible</title>
+      <description>A harmless sign change on a single gate can flip what you measure on a control qubit. A short Python calculation shows why.</description>
+      <link>https://resonance-null.github.io/research/phase/</link>
+      <guid>https://resonance-null.github.io/research/phase/</guid>
+      <pubDate>Mon, 28 Dec 2026 05:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How we tested six quantum libraries on a PC</title>
+      <description>What survives a change of representation? Six examples, nine issue reports and nine proposed fixes, with a way to repeat the checks.</description>
+      <link>https://resonance-null.github.io/research/audit/</link>
+      <guid>https://resonance-null.github.io/research/audit/</guid>
+      <pubDate>Mon, 28 Dec 2026 05:30:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

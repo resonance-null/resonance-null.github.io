@@ -1,0 +1,22 @@
+<p>Ask a two-qubit circuit to swap the two bits in <b>|01⟩</b>. The output should be <b>|10⟩</b>. In one version of Lean-QuantumInfo, we could prove that the output was exactly the input. For every input.</p>
+<h2>Two tests that stay green</h2>
+<p>A SWAP gate is unitary. Do the swap twice and you are back where you started. Both are useful checks. Here is a second operation with exactly those properties. Leave the wires alone.</p>
+<p>The same trap appears in ordinary software. A routine that claims to reverse a list can satisfy <code>reverse(reverse(xs)) = xs</code> by returning its argument. Try a list with two different elements.</p>
+<h2>What changed coordinates?</h2>
+<p>In <a href="@old">the original definition</a>, the two-qubit gate starts with the identity matrix. An equivalence exchanges the factors in each pair of indices. The definition applies the same relabelling to both rows and columns.</p>
+<pre>         00  01  10  11
+     00   1   ·   ·   ·
+     01   ·   1   ·   ·
+     10   ·   ·   1   ·
+     11   ·   ·   ·   1</pre>
+<p>Swap the two middle rows. Now swap the two middle columns. The ones are back on the diagonal. Equality of two labels survives any bijection applied to both. In Lean this is exactly the point of <code>reindexUnitary_one</code>.</p>
+<h2>Specify the output at one address</h2>
+<p>Write ψ for the four complex amplitudes. Fix the output address (a, b). Which input address supplies it?</p>
+<blockquote>Output(a, b) = ψ(b, a)</blockquote>
+<p>The <a href="@fix">proposed definition</a> uses a permutation matrix. The regression theorem starts at the QASM instruction and goes through the circuit evaluator. It quantifies over every vector, including superpositions. The diagram above illustrates the four basis inputs. The theorem covers all linear combinations.</p>
+<p>To get one matrix entry back from that theorem, choose ψ with a single 1 at (0, 1) and zeros elsewhere. Read the result at (1, 0). The old entry is 0. The proposed entry is 1.</p>
+<h2>Check both statements in Lean</h2>
+<p>Use Lean 4.33.0 and the dependency versions in each checkout. Download <a href="@code/Original.lean" download>Original.lean</a> and <a href="@code/Proposed.lean" download>Proposed.lean</a> to the directory where you run the following commands. The first builds may take time and disk space.</p>
+@lean
+<p>The first file proves identity on the original revision. The second derives every entry from <code>qasm_swap_mulVec</code> and checks the distinguishing entry. Both files print their axiom dependencies. Our runs reported <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<p><strong>Scope.</strong> The result concerns this evaluator on two qubits. <a href="@pr">Pull request #40</a> records the proposal and its review status. For a smaller exercise using just mathlib, try <a href="@code/Permute.lean" download>Permute.lean</a> with <a href="@math">the pinned revision</a>. It proves the equivalence between a vector action and the entries of a permutation matrix.</p>

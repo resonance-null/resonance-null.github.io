@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Одна схема, дві різні норми · Resonance Null</title>
+  <meta name="description" content="На тих самих трьох кубітах один режим симуляції дав квадрат норми 1, інший — 2. Звідки зайва вага?">
+  <link rel="canonical" href="https://resonance-null.github.io/uk/research/norm/">
+  <link rel="alternate" hreflang="en" href="https://resonance-null.github.io/research/norm/">
+  <link rel="alternate" hreflang="uk" href="https://resonance-null.github.io/uk/research/norm/">
+  <link rel="alternate" hreflang="x-default" href="https://resonance-null.github.io/research/norm/">
+  <link rel="alternate" type="application/rss+xml" href="/uk/research/feed.xml" title="Дослідницькі нотатки">
+  <link rel="icon" href="/assets/emblem.png">
+  <meta property="og:url" content="https://resonance-null.github.io/uk/research/norm/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="Resonance Null">
+  <meta property="og:title" content="Одна схема, дві різні норми">
+  <meta property="og:description" content="На тих самих трьох кубітах один режим симуляції дав квадрат норми 1, інший — 2. Звідки зайва вага?">
+  <meta property="og:image" content="https://resonance-null.github.io/research/cards/norm-uk.jpg">
+  <meta property="og:image:alt" content="Resonance Null Ø · Одна схема, дві різні норми">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Resonance_Null">
+  <meta name="twitter:image" content="https://resonance-null.github.io/research/cards/norm-uk.jpg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/research/notes.css">
+  <script defer src="/assets/contact-source.js"></script>
+  <script defer src="/research/notes.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Одна схема, дві різні норми", "description": "На тих самих трьох кубітах один режим симуляції дав квадрат норми 1, інший — 2. Звідки зайва вага?", "image": "https://resonance-null.github.io/research/cards/norm-uk.jpg", "url": "https://resonance-null.github.io/uk/research/norm/", "inLanguage": "uk", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/uk/research/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">До змісту</a>
+  <header class="masthead"><div class="masthead-inner wrap">
+    <a class="brand" href="/uk/" data-carry-contact-source>Ø <span>Resonance Null</span></a>
+    <nav aria-label="Навігація"><a href="/uk/research/" data-carry-contact-source>Статті</a>
+      <a href="/research/norm/" class="language" lang="en" hreflang="en" data-carry-contact-source>English</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="intro"><div class="spread wrap">
+      <div class="headline"><div class="kicker">02 / 04　·　Qiskit Aer · Python</div><h1>Одна схема, дві різні норми</h1>
+      <p>На тих самих трьох кубітах один режим симуляції дав квадрат норми 1, інший — 2. Звідки зайва вага?</p><a class="action" href="#read">Читати статтю ↓</a></div><div class="plate"><div class="bars"><span>Statevector</span><strong>0.64 + 0.36 = 1</strong><div><i></i><i></i></div>
+        <span>MPS</span><strong>1 + 1 = 2</strong><div><i></i><i></i></div>
+        <small>Сума квадратів модулів</small></div></div>
+    </div></div>
+    <div class="by wrap"><span>Resonance Null Ø</span><time datetime="2026-12-28">28 грудня 2026</time>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.md">Дані ↗</a></div>
+    <article class="paper" id="read"><p>Ми попросили два режими симулятора на CPU зберегти стан тих самих трьох кубітів. Обидва розмістили ненульові амплітуди на правильних позиціях. Один дав обом гілкам однакову вагу. Тест на перелік можливих результатів пропустив би цю різницю.</p>
+<h2>Спочатку порахуємо вручну</h2>
+<p>Починаємо з трьох нулів. Переводимо кубіт 2 в одиницю. Кубіти 0 і 1 готуємо разом з амплітудами 0,8 для 00 та 0,6<i>i</i> для 11. У порядку q₂q₁q₀ очікуємо стан</p>
+<blockquote>0,8 |100⟩ + 0,6<i>i</i> |111⟩</blockquote>
+<p>Внесок дають лише позиції 4 і 7. Квадрати модулів дорівнюють 0,64 і 0,36. Сума дорівнює 1. Так отримуємо еталон незалежно від обох режимів симулятора.</p>
+<h2>Читаємо збережені амплітуди</h2>
+<p>Ми використали CPython 3.12, Qiskit 2.6.3 та Aer 0.18.4 на Linux. У новому віртуальному середовищі встановіть через pip <code>qiskit==2.6.3 qiskit-aer==0.18.4</code>. Завантажте <a href="/research/code/norm.py" download>norm.py</a> і виконайте <code>python norm.py</code>.</p>
+<pre tabindex="0"><code>&quot;&quot;&quot;Reproduce the two saved states from Qiskit Aer issue 2556 on CPU.&quot;&quot;&quot;
+from qiskit import QuantumCircuit
+from qiskit_aer import AerSimulator
+
+circuit = QuantumCircuit(3)
+circuit.x(2)
+circuit.initialize([0.8, 0, 0, 0.6j], [0, 1])
+circuit.save_statevector()
+
+for method in (&quot;statevector&quot;, &quot;matrix_product_state&quot;):
+    backend = AerSimulator(method=method, device=&quot;CPU&quot;)
+    result = backend.run(circuit, shots=1, seed_simulator=77,
+                         fusion_enable=False).result()
+    if not result.success:
+        raise RuntimeError(result.status)
+    weights = [abs(z) ** 2 for z in result.get_statevector().data]
+    print(f&quot;{method}   |100⟩ {weights[4]:.2f}   |111⟩ {weights[7]:.2f}&quot;
+          f&quot;   sum {sum(weights):.2f}&quot;)</code></pre>
+<p>Після піднесення модулів до квадрата режим statevector дав 0,64 і 0,36. Режим матричного добутку (MPS) дав 1 і 1. Сума 2 — квадрат норми збереженого вектора. Частоти вимірювань тут не рахували. Поділ на 2 приховав би одну проблему й залишив іншу. Навіть після нормування маємо 50/50 замість 64/36.</p>
+<h2>Відокремлюємо три ефекти</h2>
+<p>У другому експерименті ми напряму викликали реалізацію MPS на C++ у версії <a href="https://github.com/Qiskit/qiskit-aer/tree/cb25c0586c2fdbaf62a402d2b7d166b776f4d145">cb25c058</a>. Цього разу амплітуди підготовлених пар були дійсними. Порівнювали матрицю ψψ† з еталоном, де амплітуди розмістили вручну. Така перевірка нечутлива до спільної фази й зберігає інформацію про масштаб вектора.</p>
+<p>Два режими SVD, два напрямки перестановки та вісім початкових значень генератора дали 32 конфігурації. У кожній перевірили 24 випадки. Розбіжність фіксували, якщо траплялося нескінченне значення, NaN чи абсолютна похибка хоча б одного елемента понад 10⁻⁹.</p>
+<table><caption>Розбіжності на 768 випадках</caption><tbody><tr><th scope="row">Початкова</th><td><span style="width:66.667%"></span></td><td>512</td></tr><tr><th scope="row">#2556</th><td><span style="width:54.167%"></span></td><td>416</td></tr><tr><th scope="row">#2557</th><td><span style="width:62.500%"></span></td><td>480</td></tr><tr><th scope="row">#2558</th><td><span style="width:16.667%"></span></td><td>128</td></tr><tr><th scope="row">Три правки разом</th><td><span style="width:0.000%"></span></td><td>0</td></tr></tbody></table>
+<p>Для цієї пари коефіцієнти Шмідта дорівнюють 0,8 та 0,6. Саме вони визначають ваги гілок. У локальному експерименті збереження цих коефіцієнтів під час підготовки блоку виправило 96 випадків із вагами. Дві інші групи розбіжностей залишилися.</p>
+<p>Для <a href="https://github.com/Qiskit/qiskit-aer/issues/2556">ваг пари</a>, <a href="https://github.com/Qiskit/qiskit-aer/issues/2557">збереження незалежної пари Белла</a> та <a href="https://github.com/Qiskit/qiskit-aer/issues/2558">порядку кубітів після повторної ініціалізації</a> спрацювали різні локальні правки. Разом вони прибрали всі розбіжності в цьому наборі. На всіх п’яти збірках збіглися всі 256 контрольних випадків.</p>
+<p><strong>Що можна повторити.</strong> <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/reproduce/README.md">Відкритий тест на C++</a> відтворює всі сім рядків початкової збірки. Інші чотири стовпці <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/evidence/aer.csv">таблиці</a> отримані на локальних експериментальних збірках. Ці правки до відкритого набору не входять. Ми свідомо добирали випадки й повторювали входи, тому їхня частка нічого не каже про частоту помилок у довільних схемах.</p>
+
+          <aside>OpenAI Codex допомагав із дослідженням, кодом, перевірками та текстом. Resonance Null проводив цю роботу незалежно від команд бібліотек.
+          <a data-carry-contact-source href="/uk/#contact">Повідомити про неточність</a></aside>
+          <a class="next" data-carry-contact-source href="/uk/research/phase/">Далі · Коли глобальну фазу стає видно →</a></article>
+  </main>
+  <footer class="wrap notesfoot"><a data-carry-contact-source href="/uk/research/">Дослідницькі нотатки</a>
+  <a href="/uk/research/feed.xml">RSS</a><a href="/uk/#contact" data-carry-contact-source>Контакт</a></footer>
+</body></html>

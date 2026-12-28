@@ -361,3 +361,10 @@ h2 {
 .case-evidence > p {
   max-width: 62ch;
 }
+
+@media (max-width: 485px) {
+  .masthead nav a[href="https://github.com/resonance-null"] {display:none}
+  .masthead nav {gap:.68rem}
+  .masthead-inner {column-gap:.45rem}
+  .masthead nav a {font-size:.84rem}
+}

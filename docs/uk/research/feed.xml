@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Resonance Null Ø · Квантове ПЗ під лупою</title>
+    <link>https://resonance-null.github.io/uk/research/</link>
+    <description>Чотири статті про перевірку квантових програм. Почніть з обміну двох кубітів. Змініть один вхід і побачите, що пропускають звичні тести.</description>
+    <language>uk</language>
+    <item>
+      <title>SWAP, який нічого не міняв</title>
+      <description>Тотожна операція проходить перевірки на унітарність і подвійний обмін. На яких входах видно різницю?</description>
+      <link>https://resonance-null.github.io/uk/research/swap/</link>
+      <guid>https://resonance-null.github.io/uk/research/swap/</guid>
+      <pubDate>Mon, 28 Dec 2026 05:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Одна схема, дві різні норми</title>
+      <description>На тих самих трьох кубітах один режим симуляції дав квадрат норми 1, інший — 2. Звідки зайва вага?</description>
+      <link>https://resonance-null.github.io/uk/research/norm/</link>
+      <guid>https://resonance-null.github.io/uk/research/norm/</guid>
+      <pubDate>Mon, 28 Dec 2026 05:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Коли глобальну фазу стає видно</title>
+      <description>Зміна знака, непомітна на окремому вентилі, може змінити результат на керувальному кубіті. Короткий розрахунок на Python показує, як це працює.</description>
+      <link>https://resonance-null.github.io/uk/research/phase/</link>
+      <guid>https://resonance-null.github.io/uk/research/phase/</guid>
+      <pubDate>Mon, 28 Dec 2026 05:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Як ми перевіряли шість квантових бібліотек на ПК</title>
+      <description>Що має зберегтися під час зміни подання? Шість прикладів, дев’ять звітів про помилки й дев’ять запропонованих правок з інструкціями для повторення.</description>
+      <link>https://resonance-null.github.io/uk/research/audit/</link>
+      <guid>https://resonance-null.github.io/uk/research/audit/</guid>
+      <pubDate>Mon, 28 Dec 2026 05:30:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

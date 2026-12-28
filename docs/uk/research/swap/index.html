@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWAP, який нічого не міняв · Resonance Null</title>
+  <meta name="description" content="Тотожна операція проходить перевірки на унітарність і подвійний обмін. На яких входах видно різницю?">
+  <link rel="canonical" href="https://resonance-null.github.io/uk/research/swap/">
+  <link rel="alternate" hreflang="en" href="https://resonance-null.github.io/research/swap/">
+  <link rel="alternate" hreflang="uk" href="https://resonance-null.github.io/uk/research/swap/">
+  <link rel="alternate" hreflang="x-default" href="https://resonance-null.github.io/research/swap/">
+  <link rel="alternate" type="application/rss+xml" href="/uk/research/feed.xml" title="Дослідницькі нотатки">
+  <link rel="icon" href="/assets/emblem.png">
+  <meta property="og:url" content="https://resonance-null.github.io/uk/research/swap/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="Resonance Null">
+  <meta property="og:title" content="SWAP, який нічого не міняв">
+  <meta property="og:description" content="Тотожна операція проходить перевірки на унітарність і подвійний обмін. На яких входах видно різницю?">
+  <meta property="og:image" content="https://resonance-null.github.io/research/cards/swap-uk.jpg">
+  <meta property="og:image:alt" content="Resonance Null Ø · SWAP, який нічого не міняв">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Resonance_Null">
+  <meta name="twitter:image" content="https://resonance-null.github.io/research/cards/swap-uk.jpg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/research/notes.css">
+  <script defer src="/assets/contact-source.js"></script>
+  <script defer src="/research/notes.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SWAP, який нічого не міняв", "description": "Тотожна операція проходить перевірки на унітарність і подвійний обмін. На яких входах видно різницю?", "image": "https://resonance-null.github.io/research/cards/swap-uk.jpg", "url": "https://resonance-null.github.io/uk/research/swap/", "inLanguage": "uk", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/uk/research/"}</script>
+</head>
+<body>
+  <a class="skip" href="#main">До змісту</a>
+  <header class="masthead"><div class="masthead-inner wrap">
+    <a class="brand" href="/uk/" data-carry-contact-source>Ø <span>Resonance Null</span></a>
+    <nav aria-label="Навігація"><a href="/uk/research/" data-carry-contact-source>Статті</a>
+      <a href="/research/swap/" class="language" lang="en" hreflang="en" data-carry-contact-source>English</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="intro"><div class="spread wrap">
+      <div class="headline"><div class="kicker">01 / 04　·　Lean · QASM</div><h1>SWAP, який нічого не міняв</h1>
+      <p>Тотожна операція проходить перевірки на унітарність і подвійний обмін. На яких входах видно різницю?</p><a class="action" href="#read">Читати статтю ↓</a></div><div class="plate"><div class="experiment" data-signature-moment="distinguish-swap">
+    <svg viewBox="0 0 396 215" aria-hidden="true">
+    <text x="44" y="19">Було</text><text x="191" y="19">Вхід</text><text x="352" y="19">SWAP</text><g data-wire="0" class="">
+        <path d="M70 55H163 M219 55C276 55 269 55 326 55"/>
+        <text x="44" y="61">|00⟩</text><text x="191" y="61">|00⟩</text>
+        <text x="352" y="61">|00⟩</text></g><g data-wire="1" class="lit">
+        <path d="M70 98H163 M219 98C276 98 269 141 326 141"/>
+        <text x="44" y="104">|01⟩</text><text x="191" y="104">|01⟩</text>
+        <text x="352" y="147">|10⟩</text></g><g data-wire="2" class="">
+        <path d="M70 141H163 M219 141C276 141 269 98 326 98"/>
+        <text x="44" y="147">|10⟩</text><text x="191" y="147">|10⟩</text>
+        <text x="352" y="104">|01⟩</text></g><g data-wire="3" class="">
+        <path d="M70 184H163 M219 184C276 184 269 184 326 184"/>
+        <text x="44" y="190">|11⟩</text><text x="191" y="190">|11⟩</text>
+        <text x="352" y="190">|11⟩</text></g></svg>
+    <div role="group" aria-label="Виберіть вхід" hidden><button type="button" aria-pressed="false" data-ket="0">|00⟩</button><button type="button" aria-pressed="true" data-ket="1">|01⟩</button><button type="button" aria-pressed="false" data-ket="2">|10⟩</button><button type="button" aria-pressed="false" data-ket="3">|11⟩</button></div>
+    <output data-same="Однакові виходи" data-diff="Різні виходи" aria-live="polite">Різні виходи · Було |01⟩ · SWAP |10⟩</output></div></div>
+    </div></div>
+    <div class="by wrap"><span>Resonance Null Ø</span><time datetime="2026-12-28">28 грудня 2026</time>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.md">Дані ↗</a></div>
+    <article class="paper" id="read"><p>Просимо схему поміняти місцями два кубіти в стані <b>|01⟩</b>. Маємо отримати <b>|10⟩</b>. В одній версії Lean-QuantumInfo нам вдалося довести, що результат точно дорівнює входу. Для кожного можливого входу.</p>
+<h2>Дві перевірки, які пропустили б помилку</h2>
+<p>Вентиль SWAP унітарний. Якщо застосувати його двічі, повернемося до початкового стану. Обидві властивості має й інша операція. Просто залишаємо кубіти на місці.</p>
+<p>Схожа пастка є у звичайному коді. Функція розвороту списку пройде тест <code>reverse(reverse(xs)) = xs</code>, навіть якщо завжди повертатиме вхідний список. Спробуйте два різні елементи й один розворот.</p>
+<h2>Що саме поміняли місцями?</h2>
+<p>У <a href="https://github.com/Timeroot/Lean-QuantumInfo/blob/94d3fdd8458f2b63c6893d66b1dc62ee12263044/QuantumLib/Core/Gates/DSL.lean#L120-L122">початковому означенні</a> беруть одиничну матрицю. Відображення міняє місцями дві складові кожного індексу. Його застосовують і до рядків, і до стовпців.</p>
+<pre>         00  01  10  11
+     00   1   ·   ·   ·
+     01   ·   1   ·   ·
+     10   ·   ·   1   ·
+     11   ·   ·   ·   1</pre>
+<p>Поміняйте місцями два середні рядки. Тепер так само переставте стовпці. Одиниці знову на діагоналі. Якщо до обох індексів застосувати ту саму бієкцію, рівні залишаться рівними. Саме це в Lean дає <code>reindexUnitary_one</code>.</p>
+<h2>Звідки має прийти амплітуда?</h2>
+<p>Позначимо через ψ чотири комплексні амплітуди. Виберемо адресу виходу (a, b). Що має опинитись у цій точці?</p>
+<blockquote>Вихід(a, b) = ψ(b, a)</blockquote>
+<p>У <a href="https://github.com/Timeroot/Lean-QuantumInfo/pull/40/files">запропонованій правці</a> ми взяли матрицю перестановки. Теорема починається з інструкції QASM і проходить через обчислення схеми. На рисунку можна перевірити чотири базисні входи. Доведення охоплює кожен вектор, зокрема довільну суперпозицію.</p>
+<p>Щоб дістати з теореми один елемент матриці, покладемо 1 у точку (0, 1), а в решту точок — нулі. Читаємо результат у (1, 0). На початковій версії там 0. Із правкою там 1.</p>
+<h2>Перевірка обох тверджень у Lean</h2>
+<p>Потрібні Lean 4.33.0 та залежності, зафіксовані в кожній версії проєкту. Завантажте <a href="/research/code/Original.lean" download>Original.lean</a> і <a href="/research/code/Proposed.lean" download>Proposed.lean</a> у папку, де запустите команди. Перша збірка може потребувати часу й місця на диску.</p>
+<pre tabindex="0"><code>git clone https://github.com/Timeroot/Lean-QuantumInfo.git swap-test
+cd swap-test
+git checkout --detach 94d3fdd8458f2b63c6893d66b1dc62ee12263044
+lake build QuantumLib.Core.Gates.Decompositions
+lake env lean ../Original.lean
+git fetch origin refs/pull/40/head
+git checkout --detach 9da932b261524065dc0540e5b610be9391b7f5b2
+lake build QuantumLib.Core.Gates.Decompositions
+lake env lean ../Proposed.lean</code></pre>
+<p>Перший файл доводить тотожність на початковій версії. Другий виводить усі елементи матриці з <code>qasm_swap_mulVec</code> і перевіряє той, де результати різні. Обидва файли виводять залежності від аксіом. У наших запусках це <code>propext</code>, <code>Classical.choice</code> та <code>Quot.sound</code>.</p>
+<p><strong>Межа результату.</strong> Йдеться про цей обчислювач схем для двох кубітів. Перебіг розгляду правки є у <a href="https://github.com/Timeroot/Lean-QuantumInfo/pull/40">PR #40</a>. Для коротшої вправи на самій mathlib візьміть <a href="/research/code/Permute.lean" download>Permute.lean</a> і <a href="https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d">цю версію бібліотеки</a>. У файлі доведено еквівалентність між дією матриці перестановки на вектор і формулою для її елементів.</p>
+
+          <aside>OpenAI Codex допомагав із дослідженням, кодом, перевірками та текстом. Resonance Null проводив цю роботу незалежно від команд бібліотек.
+          <a data-carry-contact-source href="/uk/#contact">Повідомити про неточність</a></aside>
+          <a class="next" data-carry-contact-source href="/uk/research/norm/">Далі · Одна схема, дві різні норми →</a></article>
+  </main>
+  <footer class="wrap notesfoot"><a data-carry-contact-source href="/uk/research/">Дослідницькі нотатки</a>
+  <a href="/uk/research/feed.xml">RSS</a><a href="/uk/#contact" data-carry-contact-source>Контакт</a></footer>
+</body></html>
