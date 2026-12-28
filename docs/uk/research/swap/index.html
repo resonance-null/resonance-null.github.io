@@ -11,6 +11,7 @@
   <link rel="alternate" hreflang="x-default" href="https://resonance-null.github.io/research/swap/">
   <link rel="alternate" type="application/rss+xml" href="/uk/research/feed.xml" title="Дослідницькі нотатки">
   <link rel="icon" href="/assets/emblem.png">
+  <meta name="author" content="Resonance Null">
   <meta property="og:url" content="https://resonance-null.github.io/uk/research/swap/">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="uk_UA">
@@ -28,7 +29,7 @@
   <link rel="stylesheet" href="/research/notes.css">
   <script defer src="/assets/contact-source.js"></script>
   <script defer src="/research/notes.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SWAP, який нічого не міняв", "description": "Тотожна операція проходить перевірки на унітарність і подвійний обмін. На яких входах видно різницю?", "image": "https://resonance-null.github.io/research/cards/swap-uk.jpg", "url": "https://resonance-null.github.io/uk/research/swap/", "inLanguage": "uk", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/uk/research/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SWAP, який нічого не міняв", "description": "Тотожна операція проходить перевірки на унітарність і подвійний обмін. На яких входах видно різницю?", "image": "https://resonance-null.github.io/research/cards/swap-uk.jpg", "url": "https://resonance-null.github.io/uk/research/swap/", "inLanguage": "uk", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/uk/research/", "citation": "https://github.com/resonance-null-backend/quantum-audit/releases/tag/v1.0.0"}</script>
 </head>
 <body>
   <a class="skip" href="#main">До змісту</a>
@@ -59,7 +60,7 @@
     <output data-same="Однакові виходи" data-diff="Різні виходи" aria-live="polite">Різні виходи · Було |01⟩ · SWAP |10⟩</output></div></div>
     </div></div>
     <div class="by wrap"><span>Resonance Null Ø</span><time datetime="2026-12-28">28 грудня 2026</time>
-      <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.md">Дані ↗</a></div>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/releases/download/v1.0.0/Quantum-software-notes-UK.pdf" hreflang="uk">PDF ↓</a><a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.md">Дані ↗</a></div>
     <article class="paper" id="read"><p>Просимо схему поміняти місцями два кубіти в стані <b>|01⟩</b>. Маємо отримати <b>|10⟩</b>. В одній версії Lean-QuantumInfo нам вдалося довести, що результат точно дорівнює входу. Для кожного можливого входу.</p>
 <h2>Дві перевірки, які пропустили б помилку</h2>
 <p>Вентиль SWAP унітарний. Якщо застосувати його двічі, повернемося до початкового стану. Обидві властивості має й інша операція. Просто залишаємо кубіти на місці.</p>
@@ -94,6 +95,12 @@ lake env lean ../Proposed.lean</code></pre>
           <aside>OpenAI Codex допомагав із дослідженням, кодом, перевірками та текстом. Resonance Null проводив цю роботу незалежно від команд бібліотек.
           <a data-carry-contact-source href="/uk/#contact">Повідомити про неточність</a></aside>
           <a class="next" data-carry-contact-source href="/uk/research/norm/">Далі · Одна схема, дві різні норми →</a></article>
+    <section class="kit wrap" aria-labelledby="kit-title">
+      <div><h2 id="kit-title">Зберегти випуск</h2>
+      <p>Чотири сторінки зі схемами, версіями й посиланнями на 18 звернень. В архіві є короткий експеримент на Python, який працює без мережі.</p></div>
+      <div><a href="https://github.com/resonance-null-backend/quantum-audit/releases/download/v1.0.0/Quantum-software-notes-UK.pdf">Завантажити звіт · PDF ↓</a>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/releases/tag/v1.0.0">Код, дані й цитування · v1.0.0 ↗</a></div>
+    </section>
   </main>
   <footer class="wrap notesfoot"><a data-carry-contact-source href="/uk/research/">Дослідницькі нотатки</a>
   <a href="/uk/research/feed.xml">RSS</a><a href="/uk/#contact" data-carry-contact-source>Контакт</a></footer>

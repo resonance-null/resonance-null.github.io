@@ -11,6 +11,7 @@
   <link rel="alternate" hreflang="x-default" href="https://resonance-null.github.io/research/phase/">
   <link rel="alternate" type="application/rss+xml" href="/research/feed.xml" title="Research notes">
   <link rel="icon" href="/assets/emblem.png">
+  <meta name="author" content="Resonance Null">
   <meta property="og:url" content="https://resonance-null.github.io/research/phase/">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
@@ -28,7 +29,7 @@
   <link rel="stylesheet" href="/research/notes.css">
   <script defer src="/assets/contact-source.js"></script>
   <script defer src="/research/notes.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "When a global phase becomes visible", "description": "A harmless sign change on a single gate can flip what you measure on a control qubit. A short Python calculation shows why.", "image": "https://resonance-null.github.io/research/cards/phase-en.jpg", "url": "https://resonance-null.github.io/research/phase/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/research/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "When a global phase becomes visible", "description": "A harmless sign change on a single gate can flip what you measure on a control qubit. A short Python calculation shows why.", "image": "https://resonance-null.github.io/research/cards/phase-en.jpg", "url": "https://resonance-null.github.io/research/phase/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/research/", "citation": "https://github.com/resonance-null-backend/quantum-audit/releases/tag/v1.0.0"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +47,7 @@
         <p>φ = <b>90°</b> · P(+) = (1 + cos φ) / 2</p></div></div>
     </div></div>
     <div class="by wrap"><span>Resonance Null Ø</span><time datetime="2026-12-28">28 December 2026</time>
-      <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.en.md">Evidence ↗</a></div>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/releases/download/v1.0.0/Quantum-software-notes-EN.pdf" hreflang="en">PDF ↓</a><a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.en.md">Evidence ↗</a></div>
     <article class="paper" id="read"><p>Take a gate U and replace it by −U. On its own, the output changes by a common sign. All measurement probabilities are unchanged. Add one control qubit and the sign can decide the outcome.</p>
 <h2>A test with a pencil</h2>
 <p>Prepare the control in |+⟩. Let the target start in a unit vector u. Only the branch labelled 1 applies the gate, producing v. A Hadamard on the control recombines the branches. Its zero branch now holds (u + v)/2. So the probability of finding the original plus state is</p>
@@ -68,6 +69,12 @@ RX(1.5π)  X=-0.707107</pre>
           <aside>OpenAI Codex assisted with investigation, code, testing and writing. Resonance Null carried out this work independently of the library maintainers.
           <a data-carry-contact-source href="/#contact">Report a correction</a></aside>
           <a class="next" data-carry-contact-source href="/research/audit/">Next · How we tested six quantum libraries on a PC →</a></article>
+    <section class="kit wrap" aria-labelledby="kit-title">
+      <div><h2 id="kit-title">Keep a copy</h2>
+      <p>Four pages with the diagrams, tested revisions and 18 upstream links. The kit includes a short offline experiment in Python.</p></div>
+      <div><a href="https://github.com/resonance-null-backend/quantum-audit/releases/download/v1.0.0/Quantum-software-notes-EN.pdf">Download the report · PDF ↓</a>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/releases/tag/v1.0.0">Code, data and citation · v1.0.0 ↗</a></div>
+    </section>
   </main>
   <footer class="wrap notesfoot"><a data-carry-contact-source href="/research/">Research notes</a>
   <a href="/research/feed.xml">RSS</a><a href="/#contact" data-carry-contact-source>Contact</a></footer>

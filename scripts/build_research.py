@@ -152,6 +152,9 @@ def render(key, lang):
     titles, descriptions = ARTICLE[key][1:] if key else HUB
     title, desc = titles[uk], descriptions[uk]
     card = '/research/cards/' + (key or 'index') + '-' + lang + '.jpg'
+    release = AUDIT + '/releases/tag/v1.0.0'
+    edition = 'Quantum-software-notes-' + lang.upper() + '.pdf'
+    download = AUDIT + '/releases/download/v1.0.0/' + edition
     header = t('Research notes','Дослідницькі нотатки')
     box = exhibit(key,uk)
     if key:
@@ -180,6 +183,7 @@ def render(key, lang):
             "author":{"@type":"Organization","name":"Resonance Null","url":BASE+"/"},"datePublished":"2026-12-28"}
     if key:
         data["isPartOf"]=BASE+idx
+        data["citation"] = release
     else:
         data["hasPart"]=[{"@type":"TechArticle","url":BASE+route(k,lang),"headline":v[1][uk]} for k,v in ARTICLE.items()]
     page = f'''<!doctype html>
@@ -195,6 +199,7 @@ def render(key, lang):
   <link rel="alternate" hreflang="x-default" href="{BASE+route(key,'en')}">
   <link rel="alternate" type="application/rss+xml" href="{idx}feed.xml" title="{header}">
   <link rel="icon" href="/assets/emblem.png">
+  <meta name="author" content="Resonance Null">
   <meta property="og:url" content="{BASE+here}">
   <meta property="og:type" content="{'article' if key else 'website'}">
   <meta property="og:locale" content="{t('en_US','uk_UA')}">
@@ -227,8 +232,15 @@ def render(key, lang):
       <p>{desc}</p>{call}</div><div class="plate">{box}</div>
     </div></div>
     <div class="by wrap"><span>Resonance Null Ø</span><time datetime="2026-12-28">{t("28 December 2026","28 грудня 2026")}</time>
-      <a href="{report(lang)}">{t("Evidence","Дані")} ↗</a></div>
+      <a href="{download}" hreflang="{lang}">PDF ↓</a><a href="{report(lang)}">{t("Evidence","Дані")} ↗</a></div>
     {body}
+    <section class="kit wrap" aria-labelledby="kit-title">
+      <div><h2 id="kit-title">{t("Keep a copy","Зберегти випуск")}</h2>
+      <p>{t("Four pages with the diagrams, tested revisions and 18 upstream links. The kit includes a short offline experiment in Python.",
+          "Чотири сторінки зі схемами, версіями й посиланнями на 18 звернень. В архіві є короткий експеримент на Python, який працює без мережі.")}</p></div>
+      <div><a href="{download}">{t("Download the report","Завантажити звіт")} · PDF ↓</a>
+      <a href="{release}">{t("Code, data and citation","Код, дані й цитування")} · v1.0.0 ↗</a></div>
+    </section>
   </main>
   <footer class="wrap notesfoot"><a data-carry-contact-source href="{idx}">{header}</a>
   <a href="{idx}feed.xml">RSS</a><a href="{home}#contact" data-carry-contact-source>{t("Contact","Контакт")}</a></footer>

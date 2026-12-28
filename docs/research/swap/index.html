@@ -11,6 +11,7 @@
   <link rel="alternate" hreflang="x-default" href="https://resonance-null.github.io/research/swap/">
   <link rel="alternate" type="application/rss+xml" href="/research/feed.xml" title="Research notes">
   <link rel="icon" href="/assets/emblem.png">
+  <meta name="author" content="Resonance Null">
   <meta property="og:url" content="https://resonance-null.github.io/research/swap/">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
@@ -28,7 +29,7 @@
   <link rel="stylesheet" href="/research/notes.css">
   <script defer src="/assets/contact-source.js"></script>
   <script defer src="/research/notes.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The SWAP gate that never swapped", "description": "The identity passes both the unitarity test and the double swap test. Which inputs expose the difference?", "image": "https://resonance-null.github.io/research/cards/swap-en.jpg", "url": "https://resonance-null.github.io/research/swap/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/research/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The SWAP gate that never swapped", "description": "The identity passes both the unitarity test and the double swap test. Which inputs expose the difference?", "image": "https://resonance-null.github.io/research/cards/swap-en.jpg", "url": "https://resonance-null.github.io/research/swap/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/research/", "citation": "https://github.com/resonance-null-backend/quantum-audit/releases/tag/v1.0.0"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +60,7 @@
     <output data-same="Same output" data-diff="Different outputs" aria-live="polite">Different outputs · Original |01⟩ · SWAP |10⟩</output></div></div>
     </div></div>
     <div class="by wrap"><span>Resonance Null Ø</span><time datetime="2026-12-28">28 December 2026</time>
-      <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.en.md">Evidence ↗</a></div>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/releases/download/v1.0.0/Quantum-software-notes-EN.pdf" hreflang="en">PDF ↓</a><a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.en.md">Evidence ↗</a></div>
     <article class="paper" id="read"><p>Ask a two-qubit circuit to swap the two bits in <b>|01⟩</b>. The output should be <b>|10⟩</b>. In one version of Lean-QuantumInfo, we could prove that the output was exactly the input. For every input.</p>
 <h2>Two tests that stay green</h2>
 <p>A SWAP gate is unitary. Do the swap twice and you are back where you started. Both are useful checks. Here is a second operation with exactly those properties. Leave the wires alone.</p>
@@ -94,6 +95,12 @@ lake env lean ../Proposed.lean</code></pre>
           <aside>OpenAI Codex assisted with investigation, code, testing and writing. Resonance Null carried out this work independently of the library maintainers.
           <a data-carry-contact-source href="/#contact">Report a correction</a></aside>
           <a class="next" data-carry-contact-source href="/research/norm/">Next · One circuit, two different norms →</a></article>
+    <section class="kit wrap" aria-labelledby="kit-title">
+      <div><h2 id="kit-title">Keep a copy</h2>
+      <p>Four pages with the diagrams, tested revisions and 18 upstream links. The kit includes a short offline experiment in Python.</p></div>
+      <div><a href="https://github.com/resonance-null-backend/quantum-audit/releases/download/v1.0.0/Quantum-software-notes-EN.pdf">Download the report · PDF ↓</a>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/releases/tag/v1.0.0">Code, data and citation · v1.0.0 ↗</a></div>
+    </section>
   </main>
   <footer class="wrap notesfoot"><a data-carry-contact-source href="/research/">Research notes</a>
   <a href="/research/feed.xml">RSS</a><a href="/#contact" data-carry-contact-source>Contact</a></footer>

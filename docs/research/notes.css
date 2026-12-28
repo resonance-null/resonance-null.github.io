@@ -26,7 +26,7 @@ button:focus-visible,input:focus-visible {outline:2px solid #f4cd9d;outline-offs
  .list h2 a,.experiment button {transition:background .15s,color .15s}
 }
 .by,.notesfoot {display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;padding-block:1.2rem;border-bottom:1px solid var(--rule)}
-.by a {margin-left:auto}
+.by a:first-of-type {margin-left:auto}
 .list {padding:1rem 0 3rem}
 .list article {display:grid;grid-template-columns:1fr 8fr 1fr;gap:1rem;padding:2.3rem 0;border-bottom:1px solid var(--rule)}
 .list b,.list span {color:var(--oxide);padding-top:.4rem;font-variant-numeric:tabular-nums}
@@ -95,4 +95,20 @@ td span {display:block;background:var(--oxide);height:.84rem}
  .plate {display:none}
  .spread {display:block}
  .paper pre {white-space:pre-wrap;overflow-wrap:anywhere}
+}
+.kit {padding:2rem clamp(1.3rem,4vw,3rem);background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.kit h2 {font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:.75rem}
+.kit p {max-width:52ch;margin:0;color:var(--light-text)}
+.kit a {display:block;min-height:44px;padding-block:.5rem;color:#f5cea1;font-weight:600}
+.kit div+div {flex-shrink:0}
+@media (max-width:800px) {
+  .kit {display:block}
+  .kit div+div {margin-top:1rem}
+  .by {justify-content:space-between}
+  .by a:first-of-type {margin-left:0}
+}
+@media (max-width:410px) {
+  .by {gap:.4rem;font-size:.72rem;letter-spacing:0}
+  .by a {min-height:44px;display:inline-flex;align-items:center}
+  .by {padding-block:.4rem}
 }

@@ -11,6 +11,7 @@
   <link rel="alternate" hreflang="x-default" href="https://resonance-null.github.io/research/norm/">
   <link rel="alternate" type="application/rss+xml" href="/uk/research/feed.xml" title="Дослідницькі нотатки">
   <link rel="icon" href="/assets/emblem.png">
+  <meta name="author" content="Resonance Null">
   <meta property="og:url" content="https://resonance-null.github.io/uk/research/norm/">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="uk_UA">
@@ -28,7 +29,7 @@
   <link rel="stylesheet" href="/research/notes.css">
   <script defer src="/assets/contact-source.js"></script>
   <script defer src="/research/notes.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Одна схема, дві різні норми", "description": "На тих самих трьох кубітах один режим симуляції дав квадрат норми 1, інший — 2. Звідки зайва вага?", "image": "https://resonance-null.github.io/research/cards/norm-uk.jpg", "url": "https://resonance-null.github.io/uk/research/norm/", "inLanguage": "uk", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/uk/research/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Одна схема, дві різні норми", "description": "На тих самих трьох кубітах один режим симуляції дав квадрат норми 1, інший — 2. Звідки зайва вага?", "image": "https://resonance-null.github.io/research/cards/norm-uk.jpg", "url": "https://resonance-null.github.io/uk/research/norm/", "inLanguage": "uk", "author": {"@type": "Organization", "name": "Resonance Null", "url": "https://resonance-null.github.io/"}, "datePublished": "2026-12-28", "isPartOf": "https://resonance-null.github.io/uk/research/", "citation": "https://github.com/resonance-null-backend/quantum-audit/releases/tag/v1.0.0"}</script>
 </head>
 <body>
   <a class="skip" href="#main">До змісту</a>
@@ -45,7 +46,7 @@
         <small>Сума квадратів модулів</small></div></div>
     </div></div>
     <div class="by wrap"><span>Resonance Null Ø</span><time datetime="2026-12-28">28 грудня 2026</time>
-      <a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.md">Дані ↗</a></div>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/releases/download/v1.0.0/Quantum-software-notes-UK.pdf" hreflang="uk">PDF ↓</a><a href="https://github.com/resonance-null-backend/quantum-audit/blob/e1fb57573a9315facf08a3c370c5b36a2aff78a6/README.md">Дані ↗</a></div>
     <article class="paper" id="read"><p>Ми попросили два режими симулятора на CPU зберегти стан тих самих трьох кубітів. Обидва розмістили ненульові амплітуди на правильних позиціях. Один дав обом гілкам однакову вагу. Тест на перелік можливих результатів пропустив би цю різницю.</p>
 <h2>Спочатку порахуємо вручну</h2>
 <p>Починаємо з трьох нулів. Переводимо кубіт 2 в одиницю. Кубіти 0 і 1 готуємо разом з амплітудами 0,8 для 00 та 0,6<i>i</i> для 11. У порядку q₂q₁q₀ очікуємо стан</p>
@@ -83,6 +84,12 @@ for method in (&quot;statevector&quot;, &quot;matrix_product_state&quot;):
           <aside>OpenAI Codex допомагав із дослідженням, кодом, перевірками та текстом. Resonance Null проводив цю роботу незалежно від команд бібліотек.
           <a data-carry-contact-source href="/uk/#contact">Повідомити про неточність</a></aside>
           <a class="next" data-carry-contact-source href="/uk/research/phase/">Далі · Коли глобальну фазу стає видно →</a></article>
+    <section class="kit wrap" aria-labelledby="kit-title">
+      <div><h2 id="kit-title">Зберегти випуск</h2>
+      <p>Чотири сторінки зі схемами, версіями й посиланнями на 18 звернень. В архіві є короткий експеримент на Python, який працює без мережі.</p></div>
+      <div><a href="https://github.com/resonance-null-backend/quantum-audit/releases/download/v1.0.0/Quantum-software-notes-UK.pdf">Завантажити звіт · PDF ↓</a>
+      <a href="https://github.com/resonance-null-backend/quantum-audit/releases/tag/v1.0.0">Код, дані й цитування · v1.0.0 ↗</a></div>
+    </section>
   </main>
   <footer class="wrap notesfoot"><a data-carry-contact-source href="/uk/research/">Дослідницькі нотатки</a>
   <a href="/uk/research/feed.xml">RSS</a><a href="/uk/#contact" data-carry-contact-source>Контакт</a></footer>
